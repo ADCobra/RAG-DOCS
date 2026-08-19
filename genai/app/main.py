@@ -19,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# app.add_middleware(AuthMiddleware)
+app.add_middleware(AuthMiddleware)
 
 app.include_router( upload_router, prefix="/api/v1/documents", tags=["documents"])
 app.include_router( ask_router, prefix="/api/v1/message", tags=["message"])
