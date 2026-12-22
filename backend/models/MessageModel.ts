@@ -6,9 +6,15 @@ export interface IMessage extends Document {
   content: string;
   role: 'user' | 'assistant';
   metadata?: {
-    tokens?: number;
-    model?: string;
-    sources?: string[];
+    sources?: {
+      number: number;
+      document_id: string;
+      file_name: string;
+      page?: number;
+      snippet: string;
+    }[];
+    steps?: { kind: string; detail: unknown }[];
+    verdict?: string;
   };
   createdAt: Date;
   updatedAt: Date;
@@ -32,7 +38,7 @@ const messageSchema = new Schema<IMessage>(
       type: String,
       required: [true, 'Message content is required'],
       trim: true,
-      maxlength: [5000, 'Message content cannot exceed 5000 characters'],
+      maxlength: [20000, 'Message content cannot exceed 20000 characters'],
     },
     role: {
       type: String,
@@ -41,9 +47,18 @@ const messageSchema = new Schema<IMessage>(
       default: 'user',
     },
     metadata: {
-      tokens: Number,
-      model: String,
-      sources: [{ file_name: String, page: Number }],
+      sources: [
+        {
+          _id: false,
+          number: Number,
+          document_id: String,
+          file_name: String,
+          page: Number,
+          snippet: String,
+        },
+      ],
+      steps: [{ _id: false, kind: String, detail: Schema.Types.Mixed }],
+      verdict: String,
     },
   },
   {
@@ -53,7 +68,6 @@ const messageSchema = new Schema<IMessage>(
 
 // Index for faster queries
 messageSchema.index({ chatId: 1, createdAt: -1 });
-messageSchema.index({ userId: 1 });
 
 const Message = mongoose.model<IMessage>('Message', messageSchema);
 

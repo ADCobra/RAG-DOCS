@@ -1,7 +1,6 @@
 node_modules
 npm-debug.log
 yarn-error.log
-package-lock.json   # Optional: Keep this if you want exact versions, but often ignored in dev
 
 .env
 .env.production
@@ -26,3 +25,4 @@ tests/
 __tests__/
 *.test.js
 *.spec.js
+vitest.config.mts

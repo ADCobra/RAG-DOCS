@@ -37,3 +37,8 @@ tmp/
 # If you have large local datasets you don't need in the image, list them here:
 # data/
 # models/large-model.bin
+
+# --- Not needed at runtime ---
+tests/
+eval/
+samples/

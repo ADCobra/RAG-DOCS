@@ -19,17 +19,15 @@ services:
     restart: always
     environment:
       - PORT=5000
-      - NODE_ENV=production
+      # Not "production": that marks cookies Secure, which needs HTTPS.
+      - NODE_ENV=development
       - MONGO_URL=mongodb://mongo:27017/rag-docs
-      - CLIENT_URL=${CLIENT_URL:-http://localhost:3000}
       - FASTAPI_URL=http://rag-docs-genai:8000
       - FASTAPI_KEY=${FASTAPI_KEY}
       - JWT_SECRET=${JWT_SECRET}
       - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7}
       - COOKIE_EXPIRES_IN=${COOKIE_EXPIRES_IN:-7}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
-    ports:
-      - "5000:5000"
     depends_on:
       - mongo
     networks:
@@ -40,7 +38,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:5000}
+        - BACKEND_URL=http://rag-docs-backend:5000
         - NEXT_PUBLIC_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
     image: rag-docs-frontend:latest
     container_name: rag-docs-frontend
@@ -66,8 +64,8 @@ services:
       - API_TOKEN=${FASTAPI_KEY}
       - PINECONE_API_KEY=${PINECONE_API_KEY}
       - GOOGLE_API_KEY=${GOOGLE_API_KEY}
-    ports:
-      - "8000:8000"
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      - RETRIEVAL_MODE=${RETRIEVAL_MODE:-hybrid}
     networks:
       - web-net
 

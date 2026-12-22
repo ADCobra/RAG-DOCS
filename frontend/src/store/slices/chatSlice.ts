@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { chat, messageT } from "../types/chatTypes";
+import { analysisT, chat, messageT } from "../types/chatTypes";
 import axios from "../axios";
 import handleError from "../handleError";
 
@@ -12,6 +12,19 @@ const createChatHandler = createAsyncThunk(
           "Content-Type": "multipart/form-data",
         },
       });
+      return data;
+    }
+    catch (error: unknown) {
+      return handleError(error);
+    }
+  }
+)
+
+const createSampleHandler = createAsyncThunk(
+  "chat/createSampleHandler",
+  async () => {
+    try {
+      const { data } = await axios.post("/chat/sample");
       return data;
     }
     catch (error: unknown) {
@@ -87,142 +100,134 @@ const deleteAllChatHandler = createAsyncThunk(
 
 interface ChatState {
   chats: chat[];
+  /** Creating or opening a contract, which replaces the whole workspace. */
   loading: boolean;
   error: string | null;
-  chat: chat | null;
-  chatCreated: boolean;
   message: string | null;
+  chat: chat | null;
   chatMessages: messageT[];
+  analyses: analysisT[];
+  /** Set when the sample was just opened, so its review starts by itself. */
+  startReview: boolean;
 }
 
 const initialState: ChatState = {
   chats: [],
   loading: false,
   error: null,
-  chat: null,
-  chatCreated: false,
   message: null,
+  chat: null,
   chatMessages: [],
+  analyses: [],
+  startReview: false,
+};
+
+const failed = (state: ChatState, action: { error: { message?: string } }) => {
+  state.loading = false;
+  state.error = action.error.message || "Something went wrong";
+};
+
+const opened = (state: ChatState, action: { payload: { chat: chat } }) => {
+  state.loading = false;
+  state.chat = action.payload.chat;
+  state.chatMessages = [];
+  state.analyses = [];
+  state.chats.unshift(action.payload.chat);
 };
 
 const chatSlice = createSlice({
   name: "chat",
   initialState,
   reducers: {
-    clearChatError(state) {
+    // Without this, the next person to sign in on this browser sees these chats.
+    resetChats: () => initialState,
+    clearChatNotices(state) {
       state.error = null;
-    },
-    clearChatSuccess(state) {
-      state.chatCreated = false;
       state.message = null;
     },
-    clearChatState(state) {
+    closeChat(state) {
       state.chat = null;
       state.chatMessages = [];
+      state.analyses = [];
     },
-    addMessageToChat(state, action) {
-      if (state.chatMessages) {
-        state.chatMessages.push(action.payload);
-      }
+    reviewStarted(state) {
+      state.startReview = false;
+    },
+    // Both arrive after a wait, by which time another contract may be open.
+    addMessages(state, action: { payload: messageT[] }) {
+      state.chatMessages.push(
+        ...action.payload.filter((m) => m.chatId === state.chat?._id),
+      );
+    },
+    addAnalysis(state, action: { payload: analysisT }) {
+      const added = action.payload;
+      if (added.chatId !== state.chat?._id) return;
+      state.analyses = [
+        added,
+        ...state.analyses.filter((a) => a._id !== added._id),
+      ];
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(createChatHandler.pending, (state) => {
         state.loading = true;
-        state.error = null;
-        state.chatCreated = false;
       })
-      .addCase(createChatHandler.fulfilled, (state, action) => {
-        state.loading = false;
-        state.chatCreated = true;
-        state.chat = action.payload.chat;
-        state.chats.unshift(action.payload.chat);
-      })
-      .addCase(createChatHandler.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
+      .addCase(createChatHandler.fulfilled, opened)
+      .addCase(createChatHandler.rejected, failed)
 
-      .addCase(fetchAllChatsHandler.pending, (state) => {
+      .addCase(createSampleHandler.pending, (state) => {
         state.loading = true;
-        state.error = null;
       })
+      .addCase(createSampleHandler.fulfilled, (state, action) => {
+        opened(state, action);
+        state.startReview = true;
+      })
+      .addCase(createSampleHandler.rejected, failed)
+
       .addCase(fetchAllChatsHandler.fulfilled, (state, action) => {
-        state.loading = false;
         state.chats = action.payload.chats;
       })
-      .addCase(fetchAllChatsHandler.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
+      .addCase(fetchAllChatsHandler.rejected, failed)
 
       .addCase(fetchChatByIdHandler.pending, (state) => {
         state.loading = true;
-        state.error = null;
       })
       .addCase(fetchChatByIdHandler.fulfilled, (state, action) => {
         state.loading = false;
         state.chat = action.payload.chat;
         state.chatMessages = action.payload.messages;
+        state.analyses = action.payload.analyses;
       })
-      .addCase(fetchChatByIdHandler.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
+      .addCase(fetchChatByIdHandler.rejected, failed)
 
-      .addCase(deleteChatHandler.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
       .addCase(deleteChatHandler.fulfilled, (state, action) => {
-        state.loading = false;
-        state.message = action.payload.message;
+        state.message = "Contract deleted";
         state.chats = state.chats.filter(chat => chat._id !== action.meta.arg);
         if (state.chat?._id === action.meta.arg) {
           state.chat = null;
+          state.chatMessages = [];
+          state.analyses = [];
         }
       })
-      .addCase(deleteChatHandler.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
+      .addCase(deleteChatHandler.rejected, failed)
 
-      .addCase(changeChatNameHandler.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
       .addCase(changeChatNameHandler.fulfilled, (state, action) => {
-        state.loading = false;
         const updatedChat = action.payload.chat;
         const index = state.chats.findIndex(chat => chat._id === updatedChat._id);
-        if (index !== -1) {
-          state.chats[index] = updatedChat;
-        }
+        if (index !== -1) state.chats[index] = updatedChat;
+        if (state.chat?._id === updatedChat._id) state.chat = updatedChat;
       })
-      .addCase(changeChatNameHandler.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      })
+      .addCase(changeChatNameHandler.rejected, failed)
 
-
-      .addCase(deleteAllChatHandler.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(deleteAllChatHandler.fulfilled, (state, action) => {
-        state.loading = false;
-        state.chats = [];
-        state.chat = null;
-        state.chatMessages = [];
-      })
-      .addCase(deleteAllChatHandler.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload as string;
-      });
+      .addCase(deleteAllChatHandler.fulfilled, () => ({
+        ...initialState,
+        message: "All contracts deleted",
+      }))
+      .addCase(deleteAllChatHandler.rejected, failed);
   }
 });
 
-export const { clearChatError, clearChatSuccess, clearChatState, addMessageToChat } = chatSlice.actions;
-export { createChatHandler, fetchAllChatsHandler, fetchChatByIdHandler, deleteChatHandler, changeChatNameHandler, deleteAllChatHandler };
+export const { resetChats, clearChatNotices, closeChat, reviewStarted, addMessages, addAnalysis } = chatSlice.actions;
+export { createChatHandler, createSampleHandler, fetchAllChatsHandler, fetchChatByIdHandler, deleteChatHandler, changeChatNameHandler, deleteAllChatHandler };
 export default chatSlice.reducer;

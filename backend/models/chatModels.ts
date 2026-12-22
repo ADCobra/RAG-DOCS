@@ -67,7 +67,6 @@ const chatSchema = new Schema<IChat>(
 
 // Indexes for better query performance
 chatSchema.index({ userId: 1, createdAt: -1 });
-chatSchema.index({ userId: 1, isActive: 1 });
 chatSchema.index({ userId: 1, lastMessageAt: -1 });
 
 const Chat = mongoose.model<IChat>('Chat', chatSchema);

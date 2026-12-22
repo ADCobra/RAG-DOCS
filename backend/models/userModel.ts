@@ -6,7 +6,7 @@ interface IUser {
   name: string;
   email: string;
   password: string;
-  provider: "local" | "google";
+  provider: "local" | "google" | "guest";
   createdAt: Date;
   updatedAt: Date;
   comparePassword(password: string): Promise<boolean>;
@@ -29,7 +29,7 @@ const userSchema = new mongoose.Schema<IUser>({
   },
   provider: {
     type: String,
-    enum: ["local", "google"],
+    enum: ["local", "google", "guest"],
     default: "local",
   },
 }, {

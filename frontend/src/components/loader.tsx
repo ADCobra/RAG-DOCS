@@ -1,9 +1,13 @@
-import React from "react";
+import { Loader2 } from "lucide-react";
 
-function Loader() {
+function Loader({ label = "Loading" }: { label?: string }) {
   return (
-    <div className="flex justify-center items-center w-full h-screen">
-      <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-gray-900"></div>
+    <div
+      role="status"
+      className="flex h-full min-h-40 w-full items-center justify-center gap-2 text-sm text-muted-foreground"
+    >
+      <Loader2 className="size-4 animate-spin" aria-hidden />
+      {label}
     </div>
   );
 }

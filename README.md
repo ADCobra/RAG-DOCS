@@ -1,118 +1,111 @@
-# RAG Docs
+# Fineprint
 
-Document intelligence platform with multi-doc upload, AI-powered Q&A, semantic search, and chat history using RAG.
+A contract checker. Upload a contract to see which clauses could hurt you, compare two drafts word by word, and ask questions. Every finding links to the exact sentence and page it came from.
 
-## 🌟 Features
+There is a sample contract, so you can try it in one click without an account.
 
-- Multi-document upload & management
-- AI-powered Q&A across documents
-- Semantic search via Pinecone vectors
-- Persistent chat history
-- Secure JWT authentication
-- Real-time document processing
+## What it does
 
-## 🛠 Tech Stack
+- **Reviews a contract** against 12 kinds of clause, for the customer or the supplier. Each finding has a risk level, a plain explanation and wording to ask for. A finding is thrown away if its quote isn't in the document.
+- **Compares two versions.** Ordinary code finds every changed word, so the AI can't miss or invent a change. It only explains what each change means for you.
+- **Answers questions in steps.** It splits a question into searches, looks through every document, writes a cited answer, then checks that answer against the sources. If the documents don't say, neither does it.
+- **Shows its own numbers.** The `/insights` page has test scores against the first version of this project, plus response time and cost for real use.
+- **Keeps documents private.** Every request checks who owns the contract. Each guest gets a separate account that is erased on logout.
 
-**Frontend**: Next.js 14+, React, Redux, Tailwind CSS | **Backend**: Express.js, TypeScript, MongoDB | **AI**: LangChain, Pinecone, GOOGLE | **Python**: FastAPI
+## How it works
 
-## 📁 Project Structure
-
+```mermaid
+flowchart LR
+    U[Browser] --> F[Next.js] -->|/api| B[Express API]
+    B -->|users, contracts, results,<br/>original files| M[(MongoDB)]
+    B -->|service token| G[FastAPI service]
+    G -->|embed, search, rerank| P[(Pinecone)]
+    G -->|review, explain, answer| L[Gemini]
 ```
-├── backend/          # Express API, auth, chats, messages
-├── frontend/         # Next.js app, UI, Redux state
-├── genai/            # FastAPI, document processing, Q&A
-└── README.md
+
+A question goes through these steps, and the page shows each one as it happens:
+
+```mermaid
+flowchart LR
+    Q[Question] --> Plan[Plan up to<br/>4 searches] --> Search[Search all<br/>documents]
+    Search --> Write[Write a<br/>cited answer]
+    Write -->|nothing useful| Again[Search once more<br/>in other words] --> Write
+    Write --> Check[Check every claim<br/>against the sources]
+    Check --> Out[Supported, corrected<br/>or not found]
 ```
 
-## 🚀 Quick Setup
+Each indexed passage is cut from a single page, so a page number is never a guess. Word and text files have no fixed pages, so their links open the sentence instead.
 
-**Backend:**
+| Part | Built with |
+| --- | --- |
+| `frontend/` | Next.js, React, Redux Toolkit, Tailwind CSS, react-pdf |
+| `backend/` | Express, TypeScript, MongoDB (Mongoose and GridFS), JWT |
+| `genai/` | FastAPI, LangChain, Pinecone, Gemini, PyMuPDF |
+
+## Accuracy
+
+There are two tests, both scored by fixed rules rather than by another AI model:
+
+- **Questions:** 50 questions on 5 documents (20 pages), 8 of them with no answer in the documents. Two are editions of one handbook and two are similar manuals, so finding the right passage means telling near-identical text apart.
+- **Contract reviews:** 3 contracts with 34 clauses labelled in advance, 23 risky and 11 fair.
+
+The documents and labels were written for this project, so treat the scores as a way to compare versions, not as proof of legal accuracy.
+
+**Results: not measured yet.** Run this with your own keys. It also updates the `/insights` page:
 
 ```bash
-cd backend && npm install
-# .env: MONGODB_URI, JWT_SECRET, PINECONE_API_KEY, OOGLE_API_KEY, PORT=5000
-npm run dev      # Runs on http://localhost:5000
+cd genai
+uv run python -m eval.run --all --publish
 ```
 
-**Frontend:**
+The code is in [`genai/eval`](./genai/eval). `baseline` is the first version's pipeline, kept in [`baseline.py`](./genai/eval/baseline.py).
+
+## Run it locally
+
+You need Node 22.12 or newer, [uv](https://docs.astral.sh/uv/), MongoDB, a [Pinecone](https://app.pinecone.io) key and a [Gemini](https://aistudio.google.com/apikey) key. In Pinecone, create an index named `genai-rag-docs` with **1024 dimensions** and the **cosine** metric.
+
+Start each service in its own terminal:
 
 ```bash
-cd frontend && npm install
-# .env.local: NEXT_PUBLIC_API_URL=http://localhost:5000
-npm run dev      # Runs on http://localhost:3000
+cd genai && cp .env.example .env     # fill it in
+uv sync && uv run uvicorn app.main:app --reload --port 8000
 ```
-
-**GenAI:**
 
 ```bash
-cd genai && pip install -r requirements.txt
-# .env: PINECONE_API_KEY, GOOGLE_API_KEY, MONGODB_URI
-python -m uvicorn app.main:app --reload    # Runs on http://localhost:8000
+cd backend && cp .env.example .env   # fill it in
+npm install && npm run dev
 ```
 
-## 🔌 Key Endpoints
+```bash
+cd frontend && npm install && npm run dev
+```
 
-| Endpoint                | Method | Purpose               |
-| ----------------------- | ------ | --------------------- |
-| `/api/users/register`   | POST   | Register user         |
-| `/api/users/login`      | POST   | Login user            |
-| `/api/chats`            | GET    | Get all chats         |
-| `/api/chats`            | POST   | Create chat           |
-| `/api/messages`         | POST   | Send message/question |
-| `/api/documents/upload` | POST   | Upload document       |
-| `/api/ask-question`     | POST   | Ask AI question       |
+Then open http://localhost:3000.
 
-## 📖 Quick Guide
+On a Mac, AirPlay Receiver may already use port 5000. If so, set `PORT=5050` in `backend/.env` and put `BACKEND_URL=http://localhost:5050` in `frontend/.env.local`.
 
-1. **Create Account** → Register at `/register`
-2. **Login** → Go to `/login`
-3. **Create Chat** → Click "New Chat"
-4. **Upload Docs** → Drag & drop or select files
-5. **Ask Questions** → Type in chat input, get AI answers
+**With Docker instead:** `cp .env.example .env`, fill it in, and run `docker compose up --build`. This includes MongoDB.
 
-## ⚡ Common Issues
+To put it online, follow [DEPLOYMENT.md](./DEPLOYMENT.md).
 
-- **MongoDB error** → Check MONGODB_URI and MongoDB is running
-- **API connection fails** → Verify NEXT_PUBLIC_API_URL and backend running
-- **Google error** → Check GOOGLE_API_KEY is valid
-- **Slow responses** → Check Pinecone quota and network
+## Tests
 
-## 📚 Documentation
+```bash
+cd genai && uv run pytest
+cd backend && npm test
+cd frontend && npm test
+```
 
-- [Backend README](./backend/README.md)
-- [Frontend README](./frontend/README.md)
-- [GenAI README](./genai/README.md)
-- [Privacy Policy](./frontend/src/app/privacy/page.tsx)
-- [Learning Guide](./frontend/src/app/learn/page.tsx)
+None of them need API keys. The first backend run downloads a MongoDB binary. GitHub Actions runs all three on every push to `main` and every pull request.
 
-## 🔐 Security
+## Limits
 
-- Passwords hashed with bcryptjs
-- JWT token authentication
-- Input validation & CORS protection
-- User data encrypted at rest
+- This is not legal advice.
+- 2 files per contract, 10 MB each. Scanned PDFs without selectable text are rejected.
+- Reviews stop at about 150 pages. Long contracts are reviewed in parts, so a risk that only shows when two distant clauses are read together can be missed.
+- Moving a clause without changing its words is not reported as a change.
+- A guest who closes the browser without logging out leaves their data behind.
 
-## 📝 Environment Setup
+## License
 
-**All 3 services need these keys:**
-
-- PINECONE_API_KEY (from Pinecone dashboard)
-- GOOGLE_API_KEY (from GOOGLE GEMINI)
-- MONGODB_URI (local or MongoDB Atlas)
-
-See individual service READMEs for full env setup.
-
-## 🤝 Contributing
-
-1. Fork repo → Create branch → Make changes → Push → Pull request
-2. Follow TypeScript best practices
-3. Test changes before submitting
-
-## 📄 License
-
-MIT License
-
-## 🆘 Support
-
-- Issues: [GitHub Issues](https://github.com/ADCobra/RAG-DOCS/issues)
-- Author: [@ADCobra](https://github.com/ADCobra) — bondlicensedtokillqueen@gmail.com
+MIT

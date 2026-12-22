@@ -32,12 +32,13 @@ function GoogleButton({ title }: { title: string }) {
     dispatch(loginWithGoogleHandler({ token: idToken }));
   };
 
+  // Google sign-in is optional; without a client ID the button can't work.
+  const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+  if (!clientId) return null;
+
   return (
     <div className="w-full">
-      <GoogleOAuthProvider
-        clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || ""}
-      >
-        {/* <ContinueButton successHandler={successHandler} /> */}
+      <GoogleOAuthProvider clientId={clientId}>
         <GoogleLogin
           onSuccess={successHandler}
           onError={() => toast.error("Google Login Failed")}

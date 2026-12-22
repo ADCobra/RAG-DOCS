@@ -1,136 +1,93 @@
-import type { Request, Response, NextFunction } from "express";
-import expressAsyncHandler from "express-async-handler";
-
+import { randomUUID } from "crypto";
+import type { Request, Response } from "express";
 import ErrorHandler from "../utils/errorHandler";
 import User from "../models/userModel";
-import sendToken from "../utils/sendToken";
+import sendToken, { cookieOptions } from "../utils/sendToken";
 import getGoogleClient from "../config/googleClient";
+import { deleteUserChats } from "../utils/deleteChats";
 
-const registerUser = expressAsyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-  const { name, email, password } = req.body;
-  const existingUser = await User.findOne({ email });
+/** Reads required string fields. Rejecting objects also blocks MongoDB operator injection. */
+const readStrings = (body: any, ...names: string[]) =>
+  names.map((name) => {
+    const value = body?.[name];
+    if (typeof value !== "string" || !value.trim()) throw new ErrorHandler(`${name} is required`, 400);
+    return value;
+  });
 
-  if (existingUser) {
-    return next(new ErrorHandler("User already exists", 400));
-  }
+const registerUser = async (req: Request, res: Response) => {
+  const [name, email, password] = readStrings(req.body, "name", "email", "password");
+  if (password.length < 8) throw new ErrorHandler("Password must be at least 8 characters", 400);
+  if (await User.exists({ email })) throw new ErrorHandler("User already exists", 400);
 
-  const user = await User.create({ name, email, password });
+  sendToken(res, await User.create({ name, email, password }), 201);
+};
 
-  sendToken(res, user, 201);
-});
-
-
-const loginUser = expressAsyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-  const { email, password } = req.body;
+const loginUser = async (req: Request, res: Response) => {
+  const [email, password] = readStrings(req.body, "email", "password");
   const user = await User.findOne({ email }).select("+password");
 
-
-  if (!user) {
-    return next(new ErrorHandler("Invalid email or password", 401));
-  }
-
-  if (user.provider === "google") {
-    return next(new ErrorHandler(`Please login using Google`, 400));
-  }
-
-  if (!(await user.comparePassword(password))) {
-    return next(new ErrorHandler("Invalid email or password", 401));
+  if (user?.provider === "google") throw new ErrorHandler("Please login using Google", 400);
+  if (!user?.password || !(await user.comparePassword(password))) {
+    throw new ErrorHandler("Invalid email or password", 401);
   }
 
   sendToken(res, user, 200);
-});
+};
 
-const loadUser = expressAsyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-  const userId = req.user?._id;
-  const user = await User.findById(userId);
-
-  if (!user) {
-    return next(new ErrorHandler("User not found", 404));
-  }
-
-  sendToken(res, user, 200);
-});
-
-const loginWithGoogle = expressAsyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-  const client = getGoogleClient();
-
-  const { token } = req.body;
-
-  const ticket = await client.verifyIdToken({
-    idToken: token,
-    audience: process.env.GOOGLE_CLIENT_ID,
+// Every guest gets a private throwaway account, so guests never see each
+// other's documents. It has no password: only this browser's cookie opens it.
+const loginAsGuest = async (_req: Request, res: Response) => {
+  const user = await User.create({
+    name: "Guest",
+    email: `guest-${randomUUID()}@guest.invalid`,
+    provider: "guest",
   });
-
-  const payload = ticket.getPayload();
-  if (!payload) {
-    return next(new ErrorHandler("Invalid Google token", 400));
-  }
-
-  let user = await User.findOne({ email: payload.email });
-
-  if (!user) {
-    return next(new ErrorHandler("User not registered", 404));
-  }
-
-  if (user.provider === "local") {
-    return next(new ErrorHandler(`Please login using email and password`, 400));
-  }
-
-  sendToken(res, user, 200);
-});
-
-const registerWithGoogle = expressAsyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-  const client = getGoogleClient();
-  const { token } = req.body;
-
-  if (!token) {
-    return next(new ErrorHandler("Google token is required", 400));
-  }
-
-  if (!client) {
-    return next(new ErrorHandler("Google client not initialized", 500));
-  }
-
-  let ticket;
-  try {
-    ticket = await client.verifyIdToken({
-      idToken: token,
-      audience: process.env.GOOGLE_CLIENT_ID,
-    });
-  } catch (error) {
-    console.log(error)
-    return next(new ErrorHandler("Invalid Google token", 400));
-  }
-
-  const payload = ticket.getPayload();
-  if (!payload) {
-    return next(new ErrorHandler("Invalid Google token", 400));
-  }
-
-  let user = await User.findOne({ email: payload.email });
-
-  if (user) {
-    return next(new ErrorHandler("User already registered", 400));
-  }
-
-  user = await User.create({
-    name: payload.name,
-    email: payload.email,
-    provider: "google",
-  });
-
   sendToken(res, user, 201);
-});
+};
 
-const logoutUser = expressAsyncHandler(async (req: Request, res: Response, next: NextFunction) => {
-  res.cookie("token", null, {
-    expires: new Date(Date.now()),
-    httpOnly: true,
-  });
-  res.status(200).json({
-    success: true,
-    message: "Logged out successfully",
-  });
-});
+const loadUser = async (req: Request, res: Response) => {
+  sendToken(res, req.user, 200);
+};
 
-export { registerUser, loginUser, loadUser, loginWithGoogle, registerWithGoogle, logoutUser };
+const readGoogleProfile = async (req: Request) => {
+  const [idToken] = readStrings(req.body, "token");
+  const audience = process.env.GOOGLE_CLIENT_ID;
+  if (!audience) throw new ErrorHandler("Google sign-in is not configured", 503);
+
+  const ticket = await getGoogleClient()
+    .verifyIdToken({ idToken, audience })
+    .catch(() => null);
+  const profile = ticket?.getPayload();
+  if (!profile?.email || !profile.email_verified) throw new ErrorHandler("Invalid Google token", 400);
+  return { email: profile.email, name: profile.name || profile.email };
+};
+
+const loginWithGoogle = async (req: Request, res: Response) => {
+  const { email } = await readGoogleProfile(req);
+  const user = await User.findOne({ email });
+
+  if (!user) throw new ErrorHandler("User not registered", 404);
+  if (user.provider !== "google") throw new ErrorHandler("Please login using email and password", 400);
+
+  sendToken(res, user, 200);
+};
+
+const registerWithGoogle = async (req: Request, res: Response) => {
+  const { email, name } = await readGoogleProfile(req);
+  if (await User.exists({ email })) throw new ErrorHandler("User already registered", 400);
+
+  sendToken(res, await User.create({ name, email, provider: "google" }), 201);
+};
+
+const logoutUser = async (req: Request, res: Response) => {
+  // Nobody can sign back in to a guest account, so its data goes with it.
+  if (req.user.provider === "guest") {
+    await deleteUserChats(req.user._id);
+    await req.user.deleteOne();
+  }
+  // Browsers only clear a cookie when these options match the ones that set it.
+  res.clearCookie("token", cookieOptions());
+  res.json({ success: true, message: "Logged out successfully" });
+};
+
+export { registerUser, loginUser, loginAsGuest, loadUser, loginWithGoogle, registerWithGoogle, logoutUser };

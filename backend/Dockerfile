@@ -1,5 +1,5 @@
 # Dockerfile
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ COPY . .
 # Render's 512 MB free tier and crash-looped the service with
 # "FATAL ERROR: Ineffective mark-compacts near heap limit - JavaScript heap out
 # of memory". Plain node on the emitted JS holds ~85 MB.
-RUN npx tsc --outDir dist
+RUN npm run build
 
 RUN chown -R node:node /app
 USER node

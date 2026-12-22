@@ -1,15 +1,25 @@
 import { Router } from "express";
 
-import { registerUser, loginUser, loadUser, loginWithGoogle, registerWithGoogle, logoutUser } from "../controller/userController";
+import {
+  registerUser,
+  loginUser,
+  loginAsGuest,
+  loadUser,
+  loginWithGoogle,
+  registerWithGoogle,
+  logoutUser,
+} from "../controller/userController";
 import { authMiddleware } from "../middlewares/auth";
+import { authLimiter } from "../middlewares/rateLimit";
 
 const router = Router();
 
-router.get("/me", authMiddleware, loadUser)
-router.post("/register", registerUser);
-router.put("/logout", authMiddleware, logoutUser)
-router.post("/login", loginUser);
-router.post("/google/register", registerWithGoogle);
-router.post("/google/login", loginWithGoogle);
+router.get("/me", authMiddleware, loadUser);
+router.put("/logout", authMiddleware, logoutUser);
+router.post("/register", authLimiter, registerUser);
+router.post("/login", authLimiter, loginUser);
+router.post("/guest", authLimiter, loginAsGuest);
+router.post("/google/register", authLimiter, registerWithGoogle);
+router.post("/google/login", authLimiter, loginWithGoogle);
 
-export default router
+export default router;

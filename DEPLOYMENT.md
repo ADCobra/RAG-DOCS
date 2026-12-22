@@ -1,69 +1,35 @@
-# Deployment
+# Put it online
 
-Frontend on Vercel, backend + genai on Render, database on MongoDB Atlas.
+Frontend on Vercel, the two APIs on Render, database on MongoDB Atlas. The code must be in a GitHub repository that your Render and Vercel accounts can open.
 
-The code is deploy-ready, but nothing can go live until the three credentials in
-step 1 exist. Each has a free tier that needs no payment method.
+## 1. Get the credentials
 
-## 1. Get credentials
-
-| Credential | Where | Notes |
+| Value | Where | Notes |
 | --- | --- | --- |
-| `MONGO_URL` | [MongoDB Atlas](https://cloud.mongodb.com) → free M0 cluster | Under **Network Access** add `0.0.0.0/0`, otherwise Render cannot reach it. Append the database name: `...mongodb.net/rag-docs` |
-| `PINECONE_API_KEY` | [Pinecone](https://app.pinecone.io) | Also create an index named **`genai-rag-docs`** — the code queries that exact name |
-| `GOOGLE_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) | For `gemini-2.5-flash-lite` |
+| `MONGO_URL` | [MongoDB Atlas](https://cloud.mongodb.com), free cluster | Under **Network Access** allow `0.0.0.0/0` so Render can connect. End the address with the database name: `...mongodb.net/rag-docs` |
+| `PINECONE_API_KEY` | [Pinecone](https://app.pinecone.io) | Create an index named `genai-rag-docs`, **1024 dimensions**, **cosine** |
+| `GOOGLE_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) | For Gemini |
 
-`GOOGLE_CLIENT_ID` is only needed for the "Continue with Google" button. Leave it
-blank to skip; email/password login works without it.
+`GOOGLE_CLIENT_ID` is only for "Continue with Google". Leave it blank to hide that button.
 
-## 2. Backend + genai on Render
+## 2. Render
 
-1. **New → Blueprint**, select this repo. `render.yaml` defines both services.
-2. Fill in the prompted variables. `FASTAPI_URL` is the genai service's own
-   `.onrender.com` URL, and `API_TOKEN` on genai must equal `FASTAPI_KEY` on the
-   backend — copy the generated value across.
-3. Deploy genai first so you have its URL for the backend's `FASTAPI_URL`.
-4. Leave `CLIENT_URL` for now; you need the Vercel URL from step 3.
+1. Choose **New > Blueprint** and pick the repository. `render.yaml` sets up both services.
+2. Fill in the values it asks for. `FASTAPI_URL` is the public address of `rag-docs-genai`, such as `https://rag-docs-genai.onrender.com`. If you don't know it yet, enter a placeholder and correct it afterwards.
 
-Render's free tier sleeps after inactivity, so the first request after a idle
-period takes ~50s.
+`API_TOKEN` is copied from the backend's `FASTAPI_KEY` automatically.
 
-## 3. Frontend on Vercel
+## 3. Vercel
 
-1. **Add New → Project**, select this repo.
+1. Choose **Add New > Project** and pick the repository.
 2. Set **Root Directory** to `frontend`.
-3. Add environment variables:
-   - `NEXT_PUBLIC_API_URL` → the backend's Render URL, no trailing slash
-   - `NEXT_PUBLIC_GOOGLE_CLIENT_ID` → only if using Google login
+3. Set `BACKEND_URL` to the backend's Render address, without a slash at the end. It is fixed at build time, so redeploy after changing it.
 4. Deploy.
 
-`NEXT_PUBLIC_*` values are inlined into the bundle at **build** time. Changing
-either one later requires a redeploy, not just a restart.
+The site forwards `/api` to Render, so visitors only ever connect to the Vercel address.
 
-## 4. Close the loop
+## 4. Check it
 
-Set `CLIENT_URL` on the Render backend to the Vercel URL and let it redeploy.
-Until this is done every browser request fails CORS, even though `curl` works.
+Open the site and choose **Try a sample contract**. When the review appears, click **Show on page** under a finding, then compare the two versions and ask a question.
 
-## 5. Seed the guest account
-
-"Continue as Guest" logs in with hardcoded credentials
-(`frontend/src/app/login/page.tsx`) and expects the account to already exist:
-
-```bash
-curl -X POST https://<backend>.onrender.com/api/v1/user/register \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Guest","email":"guest@mail.com","password":"guestpassword"}'
-```
-
-Note this is a full-privilege account with publicly known credentials. Consider
-restricting it before sharing the site.
-
-## Self-hosting instead
-
-`docker-compose.yml` runs all four services, Mongo included:
-
-```bash
-cp .env.example .env   # then fill it in
-docker compose up --build
-```
+- Free Render services sleep when idle, so the first request can take about a minute. Open the site shortly before an interview.

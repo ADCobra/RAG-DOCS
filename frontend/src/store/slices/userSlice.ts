@@ -17,6 +17,15 @@ const loginHandler = createAsyncThunk(
   }
 )
 
+const guestLoginHandler = createAsyncThunk("user/guestLoginHandler", async () => {
+  try {
+    const { data } = await axios.post("/user/guest");
+    return data;
+  } catch (error: unknown) {
+    return handleError(error);
+  }
+});
+
 const registerHandler = createAsyncThunk(
   "user/registerHandler",
   async ({ name, email, password }: { name: string; email: string; password: string }) => {
@@ -134,6 +143,21 @@ const userSlice = createSlice({
         state.error = action.error.message || "Something went wrong";
       })
 
+      .addCase(guestLoginHandler.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+        state.login = false;
+      })
+      .addCase(guestLoginHandler.fulfilled, (state, action) => {
+        state.loading = false;
+        state.user = action.payload.user;
+        state.login = true;
+      })
+      .addCase(guestLoginHandler.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || "Something went wrong";
+      })
+
       .addCase(registerHandler.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -211,5 +235,5 @@ const userSlice = createSlice({
 });
 
 export const { clearUserState, clearError, clearSuccess } = userSlice.actions;
-export { loginHandler, registerHandler, loadUserHandler, registerWithGoogleHandler, loginWithGoogleHandler, logoutHandler };
+export { loginHandler, guestLoginHandler, registerHandler, loadUserHandler, registerWithGoogleHandler, loginWithGoogleHandler, logoutHandler };
 export default userSlice.reducer;

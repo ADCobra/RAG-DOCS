@@ -1,6 +1,6 @@
 # Render Blueprint. In the Render dashboard: New > Blueprint > pick this repo.
 # Every var below with `sync: false` must be filled in by hand -- Render will
-# prompt for them. The services will not boot until they are set.
+# prompt for them. The backend will not boot until they are set.
 services:
   - type: web
     name: rag-docs-backend
@@ -8,9 +8,7 @@ services:
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     plan: free
-    # No healthCheckPath: the app has no unauthenticated 2xx route (every path
-    # either 401s or 404s), and Render fails a deploy whose health check is
-    # non-2xx. Without it Render just verifies the port is bound.
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
@@ -18,11 +16,10 @@ services:
       # missing or unreachable, so a bad value shows up as a boot loop.
       - key: MONGO_URL
         sync: false
-      # Public Vercel URL of the frontend, e.g. https://rag-docs.vercel.app
-      # No trailing slash -- it is matched against the browser Origin header.
-      - key: CLIENT_URL
-        sync: false
-      # Internal URL of the genai service below, e.g. https://rag-docs-genai.onrender.com
+      # Requests arrive through Vercel and then Render's own proxy.
+      - key: TRUST_PROXY_HOPS
+        value: 2
+      # Public URL of the genai service below, e.g. https://rag-docs-genai.onrender.com
       - key: FASTAPI_URL
         sync: false
       - key: FASTAPI_KEY
@@ -42,11 +39,14 @@ services:
     dockerfilePath: ./genai/Dockerfile
     dockerContext: ./genai
     plan: free
+    healthCheckPath: /health
     envVars:
-      # Must match FASTAPI_KEY on the backend service above.
+      # Copied from the backend so the two always match.
       - key: API_TOKEN
-        sync: false
-      # Without a valid key this service fails at import and never serves traffic.
+        fromService:
+          type: web
+          name: rag-docs-backend
+          envVarKey: FASTAPI_KEY
       - key: PINECONE_API_KEY
         sync: false
       - key: GOOGLE_API_KEY
@@ -55,3 +55,6 @@ services:
       # available model here to change it without a code edit.
       - key: GEMINI_MODEL
         value: gemini-3.1-flash-lite
+      # dense, hybrid or rerank. Pick the best scorer from genai/eval.
+      - key: RETRIEVAL_MODE
+        value: hybrid

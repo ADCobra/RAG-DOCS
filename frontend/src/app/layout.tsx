@@ -1,37 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import Middleware from "@/components/middleware";
+import StoreProvider from "@/components/storeProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { BRAND } from "@/lib/brand";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const grotesk = Schibsted_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const serif = Source_Serif_4({
+  variable: "--font-serif-text",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "RAG Docs",
+  title: { default: `${BRAND}: contract review`, template: `%s | ${BRAND}` },
   description:
-    "RAG Docs — a Retrieval-Augmented Generation system for asking questions across multiple documents, powered by language models.",
+    "Finds risky clauses in a contract, compares versions, and links every finding to the exact page.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${grotesk.variable} ${serif.variable} font-sans antialiased`}
       >
-        <Middleware>{children}</Middleware>
-        <Toaster />
+        <StoreProvider>{children}</StoreProvider>
+        <Toaster theme="light" />
       </body>
     </html>
   );
