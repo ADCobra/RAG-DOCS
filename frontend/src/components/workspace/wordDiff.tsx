@@ -3,7 +3,7 @@ import { changeT } from "@/store/types/chatTypes";
 /** Tracked changes: removed words struck through, added words underlined. */
 function WordDiff({ words }: { words: changeT["words"] }) {
   return (
-    <p className="font-contract text-[15px] leading-relaxed">
+    <p className="font-serif text-[17px] leading-relaxed">
       {words.map(({ op, text }, i) => (
         <span key={i}>
           {op === "removed" ? (

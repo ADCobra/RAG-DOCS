@@ -1,0 +1,134 @@
+{
+ "categories": [
+  {
+   "name": "Renewal Term",
+   "label": "Renewal",
+   "threshold": -0.5508
+  },
+  {
+   "name": "Notice Period To Terminate Renewal",
+   "label": "Notice to stop the renewal",
+   "threshold": -0.3163
+  },
+  {
+   "name": "Termination For Convenience",
+   "label": "Ending without a reason",
+   "threshold": -0.3619
+  },
+  {
+   "name": "Post-Termination Services",
+   "label": "Duties after the end",
+   "threshold": -0.5675
+  },
+  {
+   "name": "Governing Law",
+   "label": "Governing law",
+   "threshold": -0.3541
+  },
+  {
+   "name": "Anti-Assignment",
+   "label": "No transfer without consent",
+   "threshold": -0.3397
+  },
+  {
+   "name": "Change Of Control",
+   "label": "Change of ownership",
+   "threshold": -0.4068
+  },
+  {
+   "name": "Non-Compete",
+   "label": "Non-compete",
+   "threshold": -0.4372
+  },
+  {
+   "name": "Exclusivity",
+   "label": "Exclusivity",
+   "threshold": -0.3465
+  },
+  {
+   "name": "No-Solicit Of Customers",
+   "label": "No approaching customers",
+   "threshold": -0.3582
+  },
+  {
+   "name": "No-Solicit Of Employees",
+   "label": "No hiring of staff",
+   "threshold": -0.3582
+  },
+  {
+   "name": "Non-Disparagement",
+   "label": "No negative statements",
+   "threshold": -0.3582
+  },
+  {
+   "name": "Rofr/Rofo/Rofn",
+   "label": "Right of first refusal",
+   "threshold": -0.3909
+  },
+  {
+   "name": "Most Favored Nation",
+   "label": "Best price for one side",
+   "threshold": -0.3582
+  },
+  {
+   "name": "Minimum Commitment",
+   "label": "Minimum purchase",
+   "threshold": -0.6362
+  },
+  {
+   "name": "Volume Restriction",
+   "label": "Usage limits",
+   "threshold": -0.6299
+  },
+  {
+   "name": "Ip Ownership Assignment",
+   "label": "Handing over intellectual property",
+   "threshold": -0.4966
+  },
+  {
+   "name": "License Grant",
+   "label": "Licence",
+   "threshold": -0.3218
+  },
+  {
+   "name": "Irrevocable Or Perpetual License",
+   "label": "Permanent licence",
+   "threshold": -0.4182
+  },
+  {
+   "name": "Audit Rights",
+   "label": "Right to audit",
+   "threshold": -0.3528
+  },
+  {
+   "name": "Uncapped Liability",
+   "label": "Unlimited liability",
+   "threshold": -0.0941
+  },
+  {
+   "name": "Cap On Liability",
+   "label": "Limited liability",
+   "threshold": -0.413
+  },
+  {
+   "name": "Liquidated Damages",
+   "label": "Fixed damages",
+   "threshold": -0.6539
+  },
+  {
+   "name": "Warranty Duration",
+   "label": "Length of the warranty",
+   "threshold": -0.3582
+  },
+  {
+   "name": "Insurance",
+   "label": "Insurance",
+   "threshold": -0.0143
+  },
+  {
+   "name": "Covenant Not To Sue",
+   "label": "Promise not to sue",
+   "threshold": -0.3582
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import ErrorHandler from "../utils/errorHandler";
 import User from "../models/userModel";
 import sendToken, { cookieOptions } from "../utils/sendToken";
 import getGoogleClient from "../config/googleClient";
-import { deleteUserChats } from "../utils/deleteChats";
+import { deleteUser } from "../utils/deleteChats";
 
 /** Reads required string fields. Rejecting objects also blocks MongoDB operator injection. */
 const readStrings = (body: any, ...names: string[]) =>
@@ -81,13 +81,27 @@ const registerWithGoogle = async (req: Request, res: Response) => {
 
 const logoutUser = async (req: Request, res: Response) => {
   // Nobody can sign back in to a guest account, so its data goes with it.
-  if (req.user.provider === "guest") {
-    await deleteUserChats(req.user._id);
-    await req.user.deleteOne();
-  }
+  if (req.user.provider === "guest") await deleteUser(req.user);
   // Browsers only clear a cookie when these options match the ones that set it.
   res.clearCookie("token", cookieOptions());
   res.json({ success: true, message: "Logged out successfully" });
 };
 
-export { registerUser, loginUser, loginAsGuest, loadUser, loginWithGoogle, registerWithGoogle, logoutUser };
+const MAX_RULES = 20;
+
+const getRules = async (req: Request, res: Response) => {
+  res.json({ success: true, rules: req.user.rules });
+};
+
+const saveRules = async (req: Request, res: Response) => {
+  const { rules } = req.body ?? {};
+  const valid = (rule: unknown) => typeof rule === "string" && rule.trim() && rule.length <= 300;
+  if (!Array.isArray(rules) || rules.length > MAX_RULES || !rules.every(valid)) {
+    throw new ErrorHandler(`Write up to ${MAX_RULES} rules of at most 300 characters each`, 400);
+  }
+  req.user.rules = rules.map((rule: string) => rule.trim());
+  await req.user.save();
+  res.json({ success: true, rules: req.user.rules });
+};
+
+export { getRules, saveRules, registerUser, loginUser, loginAsGuest, loadUser, loginWithGoogle, registerWithGoogle, logoutUser };

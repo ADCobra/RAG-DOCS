@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import { Newsreader, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import StoreProvider from "@/components/storeProvider";
 import { Toaster } from "@/components/ui/sonner";
@@ -9,9 +9,11 @@ const grotesk = Schibsted_Grotesk({
   variable: "--font-grotesk",
   subsets: ["latin"],
 });
-const serif = Source_Serif_4({
-  variable: "--font-serif-text",
+const serif = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {

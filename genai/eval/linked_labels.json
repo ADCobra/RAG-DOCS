@@ -1,0 +1,15 @@
+[
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": true, "name": "a monthly fee is charged for every site", "evidence": ["pay a management fee of 4,200 pounds a month", "management fee is charged separately for each Site"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": true, "name": "leaving early costs every remaining fee", "evidence": ["may end this agreement at any time by giving 90 days' written notice", "all fees for the rest of the Initial Term become payable at once"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": true, "name": "the promise to cover damage by staff is empty", "evidence": ["liable for loss or damage caused by its staff", "human error, equipment failure and delays are Excluded Events"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": true, "name": "an emergency can wait five days", "evidence": ["send an engineer to an emergency within 1 Working Day", "means a Tuesday, Wednesday or Thursday"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": true, "name": "the supplier decides when a notice counts", "evidence": ["gives notice at least 60 days before the end of the current term", "takes effect on the day that the Supplier confirms"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": true, "name": "fixed fees can still rise", "evidence": ["fees are fixed for the first 24 months", "compliance charge of up to 18 percent"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": false, "name": "disputed amounts can be held back", "evidence": ["due within 30 days of the invoice date", "hold back an amount that it disputes in good faith"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": false, "name": "proof of insurance every year", "evidence": ["public liability insurance of at least 5,000,000 pounds", "proof of its insurance every January"]},
+  {"contract": "eval/long_contract.py", "side": "customer", "risky": false, "name": "secrets are kept for three years", "evidence": ["keep the other's confidential information secret", "last for 3 years after this agreement ends"]},
+
+  {"contract": "samples/cloud-services-agreement-v1.md", "side": "customer", "risky": true, "name": "prices can rise without limit and there is no way out", "evidence": ["There is no limit on the amount of an increase", "The Customer may end this agreement early only if"]},
+  {"contract": "samples/cloud-services-agreement-v1.md", "side": "customer", "risky": true, "name": "the supplier can take a year's fee and leave", "evidence": ["Fees that have been paid are not refundable for any reason", "The Supplier may end this agreement at any time by giving 30 days' written notice"]},
+  {"contract": "samples/cloud-services-agreement-v1.md", "side": "customer", "risky": true, "name": "the supplier can end the use of paid reports", "evidence": ["may use them only while this agreement is in force", "The Supplier may end this agreement at any time by giving 30 days' written notice"]}
+]

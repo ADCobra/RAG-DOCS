@@ -8,6 +8,7 @@ import AuthProvider from "@/components/authProvider";
 import Loader from "@/components/loader";
 import { Button } from "@/components/ui/button";
 import ContractList from "@/components/workspace/contractList";
+import Frame from "@/components/workspace/frame";
 import UploadPanel from "@/components/workspace/uploadPanel";
 import Workspace from "@/components/workspace/workspace";
 import { clearChatNotices, fetchAllChatsHandler } from "@/store/slices/chatSlice";
@@ -29,8 +30,8 @@ function Contracts() {
   }, [error, message, dispatch]);
 
   return (
-    <div className="flex h-dvh flex-col md:flex-row">
-      <div className="flex h-12 shrink-0 items-center gap-2 border-b px-2 md:hidden">
+    <div className="flex h-dvh flex-col md:flex-row md:gap-3 md:p-3">
+      <div className="flex h-14 shrink-0 items-center gap-2 px-2 md:hidden">
         <Button
           variant="ghost"
           size="icon"
@@ -40,14 +41,14 @@ function Contracts() {
         >
           {listOpen ? <X /> : <Menu />}
         </Button>
-        <span className="truncate font-semibold">{chat?.title ?? "New contract"}</span>
+        <span className="truncate font-serif text-lg font-medium">{chat?.title ?? "New contract"}</span>
       </div>
       <aside
-        className={`${listOpen ? "flex" : "hidden"} min-h-0 flex-1 flex-col md:flex md:w-56 md:flex-none md:border-r`}
+        className={`${listOpen ? "flex" : "hidden"} min-h-0 flex-1 flex-col border-t-2 md:flex md:w-56 md:flex-none md:border-t-0`}
       >
         <ContractList onPick={() => setListOpen(false)} />
       </aside>
-      <main className={`${listOpen ? "hidden" : "flex"} min-h-0 min-w-0 flex-1 md:flex`}>
+      <Frame className={listOpen ? "hidden md:flex" : undefined}>
         {loading ? (
           <Loader label="Preparing your contract" />
         ) : chat ? (
@@ -55,7 +56,7 @@ function Contracts() {
         ) : (
           <UploadPanel />
         )}
-      </main>
+      </Frame>
     </div>
   );
 }

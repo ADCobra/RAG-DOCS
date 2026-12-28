@@ -1,76 +1,91 @@
 import json
+import os
 
 import pytest
 from fastapi.testclient import TestClient
+from langchain_core.messages import AIMessageChunk
+from sqlalchemy import delete
 
-from app import llm, store
-from app.agent import Check, Plan
+from app import db, llm, store
+from app.agent import Check
+from app.linked import DraftLinks
 from app.main import app
+from demo.index import FakeIndex
 
 
-class FakeIndex:
-    def __init__(self):
-        self.vectors = {}
-
-    def upsert(self, vectors, namespace):
-        self.vectors.update({id_: metadata for id_, _, metadata in vectors})
-
-    def query(self, vector, top_k, namespace, filter, include_metadata=False):
-        [(field, value)] = filter.items()
-        hits = [(i, m) for i, m in self.vectors.items() if m[field] == value][:top_k]
-        return {"matches": [{"id": i, "metadata": m} for i, m in hits]}
-
-    def delete(self, ids, namespace):
-        for id_ in ids:
-            del self.vectors[id_]
+def piece(content="", tokens=(0, 0), calls=()):
+    """A streamed piece of a reply, which may ask for tools: calls are (name, arguments)."""
+    usage = {"input_tokens": tokens[0], "output_tokens": tokens[1], "total_tokens": sum(tokens)}
+    asked = [
+        {"name": name, "args": json.dumps(arguments), "id": f"{name}-{i}", "index": i}
+        for i, (name, arguments) in enumerate(calls)
+    ]
+    return AIMessageChunk(content=content, usage_metadata=usage, tool_call_chunks=asked)
 
 
-class Piece:
-    """A streamed piece of a reply; pieces add up like LangChain's do."""
-
-    def __init__(self, content, tokens=(0, 0)):
-        self.content = content
-        self.usage_metadata = {"input_tokens": tokens[0], "output_tokens": tokens[1]}
-
-    def __add__(self, other):
-        a, b = self.usage_metadata, other.usage_metadata
-        return Piece(
-            self.content + other.content, tuple(a[k] + b[k] for k in ("input_tokens", "output_tokens"))
-        )
+def looks_for(*queries):
+    return [("search_contract", {"query": query}) for query in queries]
 
 
 class FakeModel:
-    """Replies with `answers` in turn when writing, and with `json[Schema]` when asked for data."""
+    """Replies with `turns` one after another when it has tools: a text, or a list of tool calls.
+    The last turn repeats. When asked for data, it replies with `json[Schema]`."""
 
     def __init__(self):
-        self.answers = ["Forty days [1]."]
+        self.turns = [looks_for("trial length"), "Forty days [1]."]
+        self.choices = []
         self.json = {
-            Plan: lambda messages: Plan(searches=["trial length"]),
             Check: lambda messages: Check(supported=True, corrected_answer=""),
+            DraftLinks: lambda messages: DraftLinks(links=[]),
         }
         self.asked = []  # (schema or None, messages)
 
     def stream(self, messages):
         self.asked.append((None, messages))
-        answer = self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]
-        half = len(answer) // 2
-        yield Piece(answer[:half], (100, 0))
-        yield Piece(answer[half:], (0, 10))
+        turn = self.turns.pop(0) if len(self.turns) > 1 else self.turns[0]
+        if isinstance(turn, Exception):
+            raise turn
+        if isinstance(turn, list):
+            yield piece(tokens=(100, 10), calls=turn)
+            return
+        half = len(turn) // 2
+        yield piece(turn[:half], (100, 0))
+        yield piece(turn[half:], (0, 10))
 
-    def with_structured_output(self, schema, include_raw):
+    def bind_tools(self, tools, tool_choice=None):
+        self.choices.append(tool_choice)
+        return self
+
+    def with_structured_output(self, schema, include_raw, method=None):
         model = self
 
         class Bound:
             def invoke(self, messages):
                 model.asked.append((schema, messages))
                 parsed = model.json[schema](messages)
-                return {"raw": Piece("", (1000, 100)), "parsed": parsed, "parsing_error": None}
+                return {"raw": piece(tokens=(1000, 100)), "parsed": parsed, "parsing_error": None}
 
         return Bound()
 
 
+@pytest.fixture(scope="session")
+def tables(tmp_path_factory):
+    """Made by the real migrations. Set TEST_DATABASE_URL to test against PostgreSQL instead of SQLite."""
+    fallback = f"sqlite:///{tmp_path_factory.mktemp('db')}/test.db"
+    os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", fallback)
+    db.engine.cache_clear()
+    db.migrate()
+
+
 @pytest.fixture
-def index(monkeypatch):
+def database(tables):
+    yield
+    with db.session() as session, session.begin():
+        session.execute(delete(db.Contract))
+
+
+@pytest.fixture
+def index(monkeypatch, database):
     fake = FakeIndex()
     monkeypatch.setattr(store, "index", lambda: fake)
     monkeypatch.setattr(store, "embed", lambda texts, input_type: [[0.0]] * len(texts))
@@ -80,7 +95,10 @@ def index(monkeypatch):
 @pytest.fixture
 def model(monkeypatch):
     fake = FakeModel()
-    monkeypatch.setattr(llm, "chat_model", lambda: fake)
+    monkeypatch.setattr(llm, "chat_model", lambda provider: fake)
+    monkeypatch.setattr(llm, "_resting_until", {})
+    for key in ("AI_ORDER", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
     return fake
 
 

@@ -2,12 +2,18 @@ import mongoose from "mongoose";
 import fs from "fs/promises";
 import path from "path";
 import type { Request, Response } from "express";
-import Chat, { type IChat } from "../models/chatModels";
+import Chat, { CONTRACT_KINDS, type IChat } from "../models/chatModels";
 import Message from "../models/MessageModel";
 import ErrorHandler from "../utils/errorHandler";
-import callGenai from "../utils/genai";
+import callGenai, { openGenai } from "../utils/genai";
 import Analysis from "../models/analysisModel";
-import { asBlob, deleteFiles, openFile, readFile, saveFile, type UploadedFile } from "../utils/documentFiles";
+import Comment from "../models/commentModel";
+import Feedback from "../models/feedbackModel";
+import Practice from "../models/practiceModel";
+import Share from "../models/shareModel";
+import { sendDocument, sendDocumentText } from "../utils/sendDocument";
+import { asBlob, deleteFiles, saveFile, type UploadedFile } from "../utils/documentFiles";
+import { unfinishedJobs } from "../utils/jobs";
 import { deleteOneChat, deleteUserChats } from "../utils/deleteChats";
 
 // Express 5 forwards errors thrown in async handlers to the error middleware.
@@ -28,12 +34,37 @@ export const findOwnDocument = (chat: IChat, documentId: unknown) => {
   return document;
 };
 
-const buildChat = async (userId: mongoose.Types.ObjectId, title: string, files: UploadedFile[]) => {
+/** Turns scans and photos into searchable PDFs, so that everything else can treat them as normal files. */
+export const prepare = async (file: UploadedFile) => {
+  const form = new FormData();
+  form.append("file", asBlob(file.buffer, file.mimetype), file.originalname);
+  const response = await openGenai(
+    "/contracts/prepare",
+    { method: "POST", body: form },
+    `"${file.originalname}" could not be read`,
+  );
+  if (response.status === 204) return { file, scannedPages: 0 };
+  return {
+    file: {
+      originalname: `${path.parse(file.originalname).name}.pdf`,
+      mimetype: "application/pdf",
+      buffer: Buffer.from(await response.arrayBuffer()),
+    },
+    scannedPages: Number(response.headers.get("x-scanned-pages")),
+  };
+};
+
+const buildChat = async (userId: mongoose.Types.ObjectId, title: string, uploads: UploadedFile[]) => {
+  const prepared = await Promise.all(uploads.map(prepare));
+  const files = prepared.map(({ file }) => file);
+  if (new Set(files.map((file) => file.originalname)).size < files.length) {
+    throw new ErrorHandler("Give the two files different names so you can tell them apart", 400);
+  }
   const chat = await Chat.create({
     userId,
     title: title.trim().slice(0, 200),
     lastMessageAt: new Date(),
-    documents: files.map((file) => ({ name: file.originalname })),
+    documents: prepared.map(({ file, scannedPages }) => ({ name: file.originalname, scannedPages })),
   });
   const chatId = chat._id as mongoose.Types.ObjectId;
 
@@ -60,9 +91,6 @@ const createChat = async (req: Request, res: Response) => {
   const files = (req.files ?? []) as Express.Multer.File[];
   if (typeof title !== "string" || !title.trim()) throw new ErrorHandler("Title is required", 400);
   if (files.length === 0) throw new ErrorHandler("At least one document is required", 400);
-  if (new Set(files.map((file) => file.originalname)).size < files.length) {
-    throw new ErrorHandler("Give the two files different names so you can tell them apart", 400);
-  }
   res.status(201).json({ success: true, chat: await buildChat(req.user._id, title, files) });
 };
 
@@ -87,41 +115,28 @@ const getAllChats = async (req: Request, res: Response) => {
 
 const getChatById = async (req: Request, res: Response) => {
   const chat = await findOwnChat(req, req.params.id);
-  const messages = await Message.find({ chatId: chat._id }).sort({ createdAt: 1 });
-  const analyses = await Analysis.find({ chatId: chat._id }).sort({ updatedAt: -1 });
-  res.json({ success: true, chat, messages, analyses });
-};
-
-const CONTENT_TYPES: Record<string, string> = {
-  ".pdf": "application/pdf",
-  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  ".txt": "text/plain; charset=utf-8",
+  const about = { chatId: chat._id };
+  // Before the analyses, so that a review that finishes just now is in one of the two.
+  const jobs = await unfinishedJobs(chat._id);
+  const [messages, analyses, comments, feedback, share, practices] = await Promise.all([
+    Message.find(about).sort({ createdAt: 1 }),
+    Analysis.find(about).sort({ updatedAt: -1 }),
+    Comment.find(about).sort({ createdAt: 1 }),
+    Feedback.find(about),
+    Share.findOne(about),
+    Practice.find(about).sort({ createdAt: -1 }),
+  ]);
+  res.json({ success: true, chat, messages, analyses, comments, feedback, share, practices, jobs });
 };
 
 const getDocument = async (req: Request, res: Response) => {
   const chat = await findOwnChat(req, req.params.id);
-  const document = findOwnDocument(chat, req.params.documentId);
-  const file = await openFile(document._id);
-  if (!file) throw new ErrorHandler("Document not found", 404);
-
-  res.attachment(document.name);
-  res.type(CONTENT_TYPES[path.extname(document.name).toLowerCase()] ?? "application/octet-stream");
-  res.set({ "X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600" });
-  file.on("error", (error) => res.destroy(error)).pipe(res);
+  await sendDocument(res, findOwnDocument(chat, req.params.documentId));
 };
 
-// For Word and text files, which the browser can't display itself.
 const getDocumentText = async (req: Request, res: Response) => {
   const chat = await findOwnChat(req, req.params.id);
-  const document = findOwnDocument(chat, req.params.documentId);
-  const form = new FormData();
-  form.append("file", asBlob(await readFile(document._id)), document.name);
-  const { pages } = await callGenai(
-    "/contracts/text",
-    { method: "POST", body: form },
-    "The document could not be read",
-  );
-  res.json({ success: true, text: pages.map((page: { text: string }) => page.text).join("\n") });
+  await sendDocumentText(res, findOwnDocument(chat, req.params.documentId));
 };
 
 const deleteChat = async (req: Request, res: Response) => {
@@ -145,7 +160,17 @@ const changeChatName = async (req: Request, res: Response) => {
   res.json({ success: true, chat });
 };
 
+const changeKind = async (req: Request, res: Response) => {
+  const chat = await findOwnChat(req, req.params.id);
+  const { kind } = req.body ?? {};
+  if (!CONTRACT_KINDS.includes(kind)) throw new ErrorHandler("Choose a kind of contract", 400);
+  chat.kind = kind;
+  await chat.save();
+  res.json({ success: true, chat });
+};
+
 export {
+  changeKind,
   createChat,
   createSampleChat,
   getAllChats,

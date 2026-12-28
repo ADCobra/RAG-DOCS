@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-27",
+  "computer": "Apple M4, 10 cores, 16 GB",
+  "ai": "placeholder that takes 1 second per request",
+  "results": {
+    "Open the list of contracts": {
+      "requests": 17611,
+      "p50": 13,
+      "p95": 19,
+      "perSecond": 2201,
+      "failed": 0
+    },
+    "Open one contract": {
+      "requests": 9989,
+      "p50": 23,
+      "p95": 33,
+      "perSecond": 1249,
+      "failed": 0
+    },
+    "Open the timeline": {
+      "requests": 4796,
+      "p50": 48,
+      "p95": 69,
+      "perSecond": 600,
+      "failed": 0
+    },
+    "Ask a question (10 at once)": {
+      "requests": 10,
+      "p50": 4786,
+      "p95": 4787
+    },
+    "Review a 130-page contract": {
+      "ms": 4602
+    },
+    "Review five 130-page contracts at once": {
+      "ms": 5500
+    }
+  }
+}

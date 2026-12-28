@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { Ellipsis, Plus } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { BRAND } from "@/lib/brand";
 import {
   changeChatNameHandler,
   closeChat,
@@ -33,28 +32,36 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
+import Logo from "../site/logo";
+import KeysDialog from "./keysDialog";
 import TextField from "../site/textField";
 
 type Confirmation = { title: string; text: string; action: string; run: () => void };
+
+const PAGES = [
+  { href: "/deadlines", label: "Deadlines" },
+  { href: "/search", label: "Search all contracts" },
+  { href: "/insights", label: "Accuracy" },
+];
 
 function ContractList({ onPick }: { onPick: () => void }) {
   const dispatch = useDispatch<AppDispatch>();
   const { chats, chat: current } = useSelector((s: RootState) => s.chat);
   const { user } = useSelector((s: RootState) => s.user);
   const [renaming, setRenaming] = useState<chat | null>(null);
+  const [connecting, setConnecting] = useState(false);
   const [confirming, setConfirming] = useState<Confirmation | null>(null);
 
   const logout = () => dispatch(logoutHandler());
 
   return (
     <>
-      <Link href="/" className="flex h-12 shrink-0 items-center px-4 text-lg font-bold tracking-tight">
-        {BRAND}
+      <Link href="/" className="hidden h-14 shrink-0 items-center rounded-md px-3 md:flex">
+        <Logo />
       </Link>
-      <div className="px-3 pb-3">
+      <div className="p-3 md:px-0">
         <Button
-          className="w-full justify-start"
-          variant="outline"
+          className="w-full"
           onClick={() => {
             dispatch(closeChat());
             onPick();
@@ -63,23 +70,23 @@ function ContractList({ onPick }: { onPick: () => void }) {
           <Plus /> New contract
         </Button>
       </div>
-      <nav aria-label="Contracts" className="flex-1 overflow-y-auto px-3">
+      <nav aria-label="Contracts" className="flex-1 overflow-y-auto px-3 md:px-0">
         {chats.length === 0 && (
-          <p className="px-2 text-sm text-muted-foreground">
+          <p className="px-3 text-sm text-muted-foreground">
             Contracts you add will be listed here.
           </p>
         )}
-        <ul className="space-y-0.5">
+        <ul className="space-y-1">
           {chats.map((c) => (
             <li
               key={c._id}
-              className={`flex items-center rounded-md ${c._id === current?._id ? "bg-primary/10 font-semibold" : "hover:bg-muted"}`}
+              className={`flex items-center rounded-md pr-1 transition-colors ${c._id === current?._id ? "bg-desk font-semibold" : "hover:bg-muted"}`}
             >
               <button
                 type="button"
-                className="min-w-0 flex-1 truncate py-2 pl-2 text-left text-sm"
+                className="min-w-0 flex-1 truncate py-2.5 pl-3 text-left text-sm"
                 onClick={() => {
-                  if (c._id !== current?._id) dispatch(fetchChatByIdHandler(c._id));
+                  if (c._id !== current?._id) dispatch(fetchChatByIdHandler({ chatId: c._id }));
                   onPick();
                 }}
               >
@@ -112,18 +119,21 @@ function ContractList({ onPick }: { onPick: () => void }) {
           ))}
         </ul>
       </nav>
-      <div className="border-t p-3">
-        <Link href="/insights" className="block px-2 py-1.5 text-sm text-muted-foreground hover:text-foreground">
-          Accuracy
-        </Link>
+      <div className="border-t-2 p-3 md:px-0 md:pb-0">
+        {PAGES.map(({ href, label }) => (
+          <Link key={href} href={href} className="swipe block rounded-sm px-3 py-1.5 text-sm font-medium">
+            {label}
+          </Link>
+        ))}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="w-full justify-between px-2">
+            <Button variant="ghost" className="mt-2 w-full justify-between px-3">
               <span className="truncate">{user?.name}</span>
               <Ellipsis />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => setConnecting(true)}>Connect Claude</DropdownMenuItem>
             {chats.length > 0 && (
               <DropdownMenuItem
                 onSelect={() =>
@@ -154,7 +164,14 @@ function ContractList({ onPick }: { onPick: () => void }) {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        {user?.keptHours && (
+          <p className="px-3 pt-1 text-xs text-muted-foreground">
+            As a guest, you and your contracts are erased {user.keptHours} hours after your last visit.
+          </p>
+        )}
       </div>
+
+      <KeysDialog open={connecting} onOpenChange={setConnecting} />
 
       <AlertDialog open={!!confirming} onOpenChange={(open) => !open && setConfirming(null)}>
         <AlertDialogContent>

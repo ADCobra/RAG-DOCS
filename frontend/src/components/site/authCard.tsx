@@ -39,9 +39,9 @@ function AuthCard({
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
-      <main className="flex flex-1 items-start justify-center bg-desk px-5 py-12 sm:py-20">
-        <div className="w-full max-w-sm bg-paper p-6 shadow-sm sm:p-8">
-          <h1 className="mb-6 text-2xl font-bold tracking-tight">{title}</h1>
+      <main className="flex flex-1 items-start justify-center px-5 py-14 sm:py-24">
+        <div className="w-full max-w-md rounded-2xl border-2 bg-paper p-6 sm:p-10">
+          <h1 className="display mb-8 text-5xl">{title}</h1>
           {/* Hidden, not removed, so a failed attempt keeps what was typed. */}
           <div hidden={loading || !!user} className="space-y-4">
             {children}

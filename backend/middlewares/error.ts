@@ -12,6 +12,7 @@ const describe = (err: any): { status: number; message: string } => {
   }
   if (err instanceof mongoose.Error.CastError) return { status: 400, message: "Invalid id" };
   if (err instanceof mongoose.Error.ValidationError) return { status: 400, message: err.message };
+  if (err?.type === "entity.too.large") return { status: 413, message: "That is too much text" };
   if (err?.type === "entity.parse.failed") return { status: 400, message: "Invalid JSON" };
   return { status: 500, message: "Internal Server Error" };
 };

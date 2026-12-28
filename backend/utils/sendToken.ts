@@ -1,6 +1,7 @@
 import type { CookieOptions, Response } from "express";
 import jwt from "jsonwebtoken";
 import { IUser } from "../models/userModel";
+import { guestHours } from "./guests";
 
 // The frontend forwards /api to this server, so the cookie is first-party.
 export const cookieOptions = (): CookieOptions => ({
@@ -24,7 +25,14 @@ const sendToken = (res: Response, user: IUser, statusCode: number) => {
     })
     .json({
       success: true,
-      user: { _id: user._id, name: user.name, email: user.email, provider: user.provider },
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        provider: user.provider,
+        // Shown to guests, so they know how long their contracts are kept.
+        ...(user.provider === "guest" && { keptHours: guestHours() }),
+      },
     });
 };
 

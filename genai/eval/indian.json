@@ -1,0 +1,1897 @@
+{
+ "about": "Labels drafted by an AI (Claude). `checked` is true once a person has confirmed the label with `python -m eval.indian check`. No lawyer has read them.",
+ "contracts": [
+  {
+   "name": "job-ap-employment",
+   "title": "Employment agreement, Law Department, Andhra Pradesh",
+   "url": "https://www.apindustries.gov.in/apindus/Data/Law/8.%20Employment%20Agreement.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "at any time, without notice or payment in lieu of notice, for sufficient cause",
+     "risky": true,
+     "why": "The employer can end the job with no notice, and 'sufficient cause' is not defined.",
+     "checked": false
+    },
+    {
+     "clause": "hours",
+     "evidence": "may be changed by the Employer in its sole discretion without causing termination",
+     "risky": true,
+     "why": "Duties and reporting can be changed by the employer alone.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "the employee shall not solicit business from current clients",
+     "risky": true,
+     "why": "The ban after leaving has no end date.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "shall not hire or attempt to hire any current employees",
+     "risky": true,
+     "why": "The ban after leaving has no end date.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "by giving not less than two weeks written notice to the Employer",
+     "risky": false,
+     "why": "A short notice period for the employee.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "shall be reviewed on an annual basis",
+     "risky": false,
+     "why": "A yearly salary review.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-manipur-mo",
+   "title": "Contract doctor, Government of Manipur",
+   "url": "https://manipurhealthdirectorate.mn.gov.in/uploads/news/2026/03/30/Notification_for_Contractual_MOs_for_SIN_as_30-03-2026.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "leave",
+     "evidence": "will not be entitled to reimbursement of the medical expenses",
+     "risky": true,
+     "why": "No medical cover, and sick leave is at half pay for a week at most.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "shall not be entitled to any other monetary benefit",
+     "risky": true,
+     "why": "No allowance or benefit besides the fixed pay.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall have no right to claim or shall not make any claim for regular appointment",
+     "risky": true,
+     "why": "However long the work lasts, it gives no claim to a permanent job.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "may terminate this Agreement by giving one month",
+     "risky": false,
+     "why": "The same one month of notice for both sides.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "may apply for leave of one day casual leave in a month",
+     "risky": false,
+     "why": "States the leave clearly.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-meghalaya-ers",
+   "title": "Temporary emergency staff, National Health Mission, Meghalaya",
+   "url": "https://nhmmeghalaya.nic.in/recruitment/Contract%20Agreement%20Temporary%20ERS%20Staff.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "price_changes",
+     "evidence": "may be modified, altered, or changed at any time by the employer at its discretion",
+     "risky": true,
+     "why": "The employer can change any term alone.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "has the right to recover any expenses expended on your training",
+     "risky": true,
+     "why": "Training costs can be claimed back with no upper limit.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "if you are absent for two working days or more, continuously from duty",
+     "risky": true,
+     "why": "Two days of absence end the job.",
+     "checked": false
+    },
+    {
+     "clause": "hours",
+     "evidence": "maximum of 12 hours (depending on workload and replacement roster) shift per day for 6 days a week",
+     "risky": true,
+     "why": "Up to 72 hours a week, and overtime is not paid.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "you will not be entitled to any kind of medical facilities overtime allowance",
+     "risky": true,
+     "why": "No overtime pay or medical cover.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "This will lead to immediate termination of services without notice",
+     "risky": true,
+     "why": "Stopping work together ends the job at once.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "eligible for one casual leave per month and cannot be carried over",
+     "risky": false,
+     "why": "States the leave clearly.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "All reasonable expenses arising out of employment shall be reimbursed",
+     "risky": false,
+     "why": "Work expenses are paid back.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-model-service",
+   "title": "Model service agreement for a manager, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/in_english/more_contracts/Model-Service-Agreement.docx",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "pay",
+     "evidence": "the employer may suspend his salary",
+     "risky": true,
+     "why": "Pay can be stopped during illness.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "may further immediately terminate the engagement of the manager without giving any such notice",
+     "risky": true,
+     "why": "Illness is enough to end the job without notice.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "will at his own expense find and provide two respectable sureties",
+     "risky": true,
+     "why": "Two other people must guarantee money for the employee's conduct.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "Either party hereto may terminate the engagement of the manager at any time",
+     "risky": false,
+     "why": "The same three months of notice for both sides.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "entitled during his engagement to leave on full pay",
+     "risky": false,
+     "why": "Paid leave.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "a suitable furnished house for residence free of rent",
+     "risky": false,
+     "why": "A benefit for the employee.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-employment",
+   "title": "Employment agreement, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/hr_templates/Employment%20Agreement.docx",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "restrictions",
+     "evidence": "for a period of one (1) year after the termination of this Agreement, the Employee agrees not to engage in any employment",
+     "risky": true,
+     "why": "Stops the employee from working for a competitor for a year. Section 27 of the Contract Act makes most of these void.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "for a period of three years following the said termination or voluntary withdrawal",
+     "risky": true,
+     "why": "A three-year ban on approaching clients and colleagues.",
+     "checked": false
+    },
+    {
+     "clause": "probation",
+     "evidence": "terminate the Employee's employment, without assigning any reasons and without notice or cause",
+     "risky": true,
+     "why": "No notice at all during probation.",
+     "checked": false
+    },
+    {
+     "clause": "hours",
+     "evidence": "work transfer at the same level, and demotion",
+     "risky": true,
+     "why": "The employer alone can move or demote the employee.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "or in relation to a certain field, and he shall thereon have all the necessary rights to retain it",
+     "risky": true,
+     "why": "Reaches work beyond the job itself.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "The Employee shall indemnify the employer against any and all expenses",
+     "risky": true,
+     "why": "The employee pays for claims against the business, with no limit.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "may not carry forward or encash any holiday",
+     "risky": true,
+     "why": "Unused leave is lost.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "All reasonable expenses arising out of employment shall be reimbursed",
+     "risky": false,
+     "why": "Work expenses are paid back.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "Any modification of this Agreement or additional obligation assumed by either party",
+     "risky": false,
+     "why": "Changes need both signatures.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-esop",
+   "title": "Employment agreement with stock options, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/hr_templates/Employment%20Agreement%20w%20ESOP.docx",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "restrictions",
+     "evidence": "for a period of 5 (five) years from the termination of this Agreement",
+     "risky": true,
+     "why": "A five-year ban on working for a competitor, in India and abroad.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "for a period of five (5) years after the termination of this Agreement",
+     "risky": true,
+     "why": "A five-year ban on approaching staff and clients.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "regardless of whether they are conceived or made during regular working hours",
+     "risky": true,
+     "why": "Covers work done in the employee's own time.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "the Company shall have the right to terminate all of its obligations to make further payments",
+     "risky": true,
+     "why": "One breach can end all pay.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "on and after the date sixty (60) days following the date of the termination",
+     "risky": true,
+     "why": "Earned options are lost 60 days after resigning.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "none of the Options granted hereunder will become exercisable until stockholders",
+     "risky": true,
+     "why": "The promised options depend on a later vote.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "The Employee shall indemnify the employer against any and all expenses",
+     "risky": true,
+     "why": "The employee pays for claims against the business, with no limit.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "is entitled to ten (10) days of paid leave in a year and ten (10) sick leave",
+     "risky": false,
+     "why": "States the leave clearly.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "advance notice of termination or compensation in lieu of notice equal to 2 months",
+     "risky": false,
+     "why": "The same two months for both sides.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-employment-lv",
+   "title": "Employment agreement, Startup India (LetsVenture)",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/Lets_Venture/EMPLOYMENT_AGREEMENT%20(3).pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "in violation of this Clause 4.5, the Employee shall indemnify the Company",
+     "risky": true,
+     "why": "The employee pays the company's losses, with no limit.",
+     "checked": false
+    },
+    {
+     "clause": "hours",
+     "evidence": "will not perform or undertake to perform any work for any other Person without the specific prior written permission",
+     "risky": true,
+     "why": "No other work of any kind without permission each time.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "any debts owed by the Employee to the Company",
+     "risky": true,
+     "why": "The company can take what it says it is owed out of the pay.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "The management of the Company reserves the sole right to extend the termination of this Agreement",
+     "risky": true,
+     "why": "The company alone can put off the last day.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "during the course of his employment starting from the Effective Date the Employee shall not:",
+     "risky": false,
+     "why": "The ban on competing ends with the job.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "without Cause by giving the Employee 2 (two) months",
+     "risky": false,
+     "why": "Two months of notice or pay.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "shall reimburse all expenses actually and properly incurred",
+     "risky": false,
+     "why": "Work expenses are paid back.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-founder-lv",
+   "title": "Founder employment agreement, Startup India (LetsVenture)",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/Lets_Venture/FOUNDER_AGREEMENT%20(1).pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "restrictions",
+     "evidence": "12 (Twelve) months from the last working day of the Founder upon termination of employment (with or without Cause)",
+     "risky": true,
+     "why": "The ban lasts a year, or as long as the founder holds shares.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "in violation of this Clause 4.5, the Founder shall indemnify the Company",
+     "risky": true,
+     "why": "The founder pays the company's losses, with no limit.",
+     "checked": false
+    },
+    {
+     "clause": "hours",
+     "evidence": "the scope of his role shall be set at the discretion of the Board",
+     "risky": true,
+     "why": "The board alone decides the role.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "by giving the Founder 6 (six) months",
+     "risky": false,
+     "why": "Six months of notice or pay.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "the Founder shall have a period of 60 (sixty) days to remedy",
+     "risky": false,
+     "why": "Time to put things right first.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-noncompete",
+   "title": "Confidentiality and non-compete agreement for employees, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/legal_templates/Non%20-%20Compete.doc",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "restrictions",
+     "evidence": "for a further period of 1 (One) Year from the date of ceasing to be in such employment",
+     "risky": true,
+     "why": "A one-year ban after leaving, in India and abroad.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "this restraint will have effect for an indefinite period",
+     "risky": true,
+     "why": "A ban without an end.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "shall not directly or indirectly in any manner whatsoever undertake any competing Business through his Relatives",
+     "risky": true,
+     "why": "Reaches the employee's family.",
+     "checked": false
+    },
+    {
+     "clause": "confidentiality",
+     "evidence": "(a) Any misrepresentation, breach of warranty or obligation or non-fulfillment",
+     "risky": true,
+     "why": "The employee pays all losses, with no limit.",
+     "checked": false
+    },
+    {
+     "clause": "confidentiality",
+     "evidence": "is in the public domain through no fault of the Employee",
+     "risky": false,
+     "why": "Public information is left out.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "the Arbitrator shall be appointed mutually by the Parties",
+     "risky": false,
+     "why": "Both sides choose the arbitrator.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-ip",
+   "title": "Confidentiality and IP assignment for employees, Startup India (LetsVenture)",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/Lets_Venture/CONFIDENTIALITY_IP_ASSIGNMENT_AGREEMENT.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "restrictions",
+     "evidence": "they shall not directly or indirectly compete with the Business of the Company or its Affiliates for a period of 1 (one) year",
+     "risky": true,
+     "why": "A one-year ban after leaving.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "shall be extended by the length of time during which the Employee shall have been in breach",
+     "risky": true,
+     "why": "The ban can grow longer.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "using own tools or the Company",
+     "risky": true,
+     "why": "Everything made during the job belongs to the company, even with the employee's own tools.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "prior to the Effective Date, as part of his association with",
+     "risky": true,
+     "why": "Also takes work from before the contract.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "irrevocably appoints the Company as his attorney",
+     "risky": true,
+     "why": "The company can sign in the employee's name.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "Solicit or undertake employment with any client of the Company",
+     "risky": true,
+     "why": "No job with any client for a year.",
+     "checked": false
+    },
+    {
+     "clause": "confidentiality",
+     "evidence": "that was previously known by the Employee",
+     "risky": false,
+     "why": "Earlier knowledge is left out.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-consultancy",
+   "title": "Consultant agreement, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/Consultancy%20Agreement.docx",
+   "kind": "freelance",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "acceptance",
+     "evidence": "shall be determined by the Client in its sole discretion, and the Consultant agrees to make all revisions",
+     "risky": true,
+     "why": "Unlimited changes, and the client alone decides when the work is done.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "the Client has the sole right to request immediate revision of the Work, deny payment",
+     "risky": true,
+     "why": "The client can refuse to pay on its own judgement.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "no other fee or expenses shall be paid to the Consultant",
+     "risky": true,
+     "why": "Costs are not covered without written approval.",
+     "checked": false
+    },
+    {
+     "clause": "indemnity",
+     "evidence": "The Consultant hereby indemnifies and holds the Client harmless",
+     "risky": true,
+     "why": "The consultant pays, with no limit.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "Client agrees to hold Consultant harmless for any such damages",
+     "risky": false,
+     "why": "Protects the consultant.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "The Parties shall give a notice of 1 (one) month prior to termination",
+     "risky": false,
+     "why": "The same notice for both sides.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "must pay Consultant a reasonable prorated amount of the Fees",
+     "risky": false,
+     "why": "Finished work is paid.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-consultancy-lv",
+   "title": "Consultancy agreement paid in shares, Startup India (LetsVenture)",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/Lets_Venture/CONSULTANCY_AGREEMENT.pdf",
+   "kind": "freelance",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "payment",
+     "evidence": "there shall be no monetary consideration payable by the Company",
+     "risky": true,
+     "why": "The work is paid only in shares.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "all Intellectual Property Rights therein shall vest solely with the Company upon creation",
+     "risky": true,
+     "why": "The company owns the work before anything is paid.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "shall enter into a separate agreement to agree upon the terms and conditions attached to the Advisory Equity",
+     "risky": true,
+     "why": "The terms of the only payment are still open.",
+     "checked": false
+    },
+    {
+     "clause": "liability_cap",
+     "evidence": "will in no event exceed the value of the services performed",
+     "risky": false,
+     "why": "A cap that protects the consultant.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "is not exclusive to the Company",
+     "risky": false,
+     "why": "Other work is allowed.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "shall continue to be with the Consultant except for the limited rights",
+     "risky": false,
+     "why": "Earlier work stays with the consultant.",
+     "checked": false
+    },
+    {
+     "clause": "confidentiality",
+     "evidence": "shall continue for a period of three (3) years following disclosure",
+     "risky": false,
+     "why": "Secrecy has an end, and covers both sides.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-startup-engagement",
+   "title": "Engagement agreement for a consultant, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/ENGAGEMENT%20AGREEMENT.pdf",
+   "kind": "freelance",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "restrictions",
+     "evidence": "for a period of 12 months thereafter, she/he shall not",
+     "risky": true,
+     "why": "A one-year ban after the work ends.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "the competent courts in England shall have exclusive jurisdiction",
+     "risky": true,
+     "why": "Disputes would have to go to a court in England.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "any and all accumulated Options shall immediately expire",
+     "risky": true,
+     "why": "Options earned by working are lost if the consultant leaves.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "the Company shall be entitled to terminate this Agreement with immediate effect",
+     "risky": true,
+     "why": "Only the company can end it at once, for any breach.",
+     "checked": false
+    },
+    {
+     "clause": "ip",
+     "evidence": "hereby waive, now and/or in the future, any claim to any right, compensation",
+     "risky": true,
+     "why": "Gives up every claim to the inventions.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "Either party may terminate this Agreement, for any reason, at the end of each quarter",
+     "risky": false,
+     "why": "Both sides can leave.",
+     "checked": false
+    },
+    {
+     "clause": "scope",
+     "evidence": "upon a mutual written consent by the parties",
+     "risky": false,
+     "why": "The work changes only if both agree.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-cifnet-bond",
+   "title": "Surety bond for trainees, Central Institute of Fisheries",
+   "url": "https://cifnet.gov.in/images/Surety_Bond_VNCMfC_revised_on_01-09-233.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "repayment",
+     "evidence": "to refund to the Government for the training of the trainee if the trainee leaves the training",
+     "risky": true,
+     "why": "Leaving costs up to Rs 15,000 with interest.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "also will not represent or be a party to send any representation on matters of their training",
+     "risky": true,
+     "why": "Limits who the trainee may complain to.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "shall not claim any compensation for any injury to his life or property",
+     "risky": true,
+     "why": "The trainee carries the risk of accidents at sea.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "he will not be paid stipend from the date of announcement of results",
+     "risky": true,
+     "why": "The stipend stops after one failed exam.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "within one month of his reporting for training without forfeiting the bond amount",
+     "risky": false,
+     "why": "A month to change your mind for free.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-cifnet-fitter",
+   "title": "Apprentice fitter bond, Central Institute of Fisheries",
+   "url": "https://cifnet.gov.in/images/BOND_FITTER.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "repayment",
+     "evidence": "to refund to the Government on demand and without demur all expenses incurred",
+     "risky": true,
+     "why": "Leaving costs up to Rs 28,500, and the parents are liable too.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "the Government shall be at liberty to terminate this agreement at any time without notice",
+     "risky": true,
+     "why": "Only the institute can leave freely.",
+     "checked": false
+    },
+    {
+     "clause": "restrictions",
+     "evidence": "shall not make any attempt or seek to gain any employment under any other employer",
+     "risky": true,
+     "why": "No other job during later service.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "by reason of any wrongful act, neglect or default of the Government",
+     "risky": true,
+     "why": "No compensation even when the institute is at fault.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "shall not be entitled to any kind of leave other than the compensatory off",
+     "risky": true,
+     "why": "No leave.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "as to the amount to be refunded to the Government under this Bond shall be final and binding",
+     "risky": true,
+     "why": "One side decides what is owed.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-telangana-hc-bond",
+   "title": "Bond for trainee judges, Telangana",
+   "url": "https://tshc.gov.in/documents/bsplsec_2026_03_31T17_53_24.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": [
+    13,
+    13
+   ],
+   "labels": [
+    {
+     "clause": "repayment",
+     "evidence": "to refund to the State Government on demand any moneys paid to him",
+     "risky": true,
+     "why": "All pay must be returned if training is not completed.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "his liability hereunder shall not be affected by the",
+     "risky": true,
+     "why": "The guarantor stays liable even if the terms are extended.",
+     "checked": false
+    },
+    {
+     "clause": "repayment",
+     "evidence": "Stamp duty payable on this bond shall be borne and paid by the Government",
+     "risky": false,
+     "why": "The government pays the duty.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-puducherry",
+   "title": "Consultant for a public society, Puducherry",
+   "url": "https://py.gov.in/sites/default/files/ponshe3011226rect.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": [
+    4,
+    4
+   ],
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "or till the necessity therefore ceases, whichever is earlier",
+     "risky": true,
+     "why": "The job can end as soon as the employer no longer needs it.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "on this agreement shall be borne by the individual",
+     "risky": true,
+     "why": "The employee pays the stamp duty.",
+     "checked": false
+    },
+    {
+     "clause": "pay",
+     "evidence": "on official tour will be paid as per the entitlement",
+     "risky": false,
+     "why": "Travel is paid.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-jss",
+   "title": "Model contract for a director, Jan Shikshan Sansthan",
+   "url": "https://www.msde.gov.in/static/uploads/2025/05/ca4d8df0fc23118e8163156665a7af7c.pdf",
+   "kind": "employment",
+   "side": "supplier",
+   "pages": [
+    57,
+    58
+   ],
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "appointment / extension of his/her tenure is purely subject of the extension of the scheme",
+     "risky": true,
+     "why": "The job depends on a scheme that others decide on.",
+     "checked": false
+    },
+    {
+     "clause": "probation",
+     "evidence": "The first year of the contract shall be probation period",
+     "risky": true,
+     "why": "A whole year of probation.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "The appointee may terminate his/her own service by giving to the Jan Shikshan Sansthan 90 day",
+     "risky": false,
+     "why": "The same 90 days as the employer.",
+     "checked": false
+    },
+    {
+     "clause": "leave",
+     "evidence": "shall be entitled to leave as admissible to the employees of the JSS",
+     "risky": false,
+     "why": "The same leave as other staff.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "job-ayush",
+   "title": "Consultancy agreement, Ministry of Ayush",
+   "url": "https://documents.doptcirculars.nic.in/D2/D02csd/AYUSH%20Circularpr8EA.pdf",
+   "kind": "freelance",
+   "side": "supplier",
+   "pages": [
+    29,
+    30
+   ],
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "reserves the right to terminate the contract at any time without giving any",
+     "risky": true,
+     "why": "No notice and no reason needed.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "reserves the right to modify, alter, amend the terms and conditions of this Contract at any time",
+     "risky": true,
+     "why": "One side can change the contract.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "without any liability on part of the MOA to pay any retrenchment",
+     "risky": true,
+     "why": "Nothing is paid at the end.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "This consolidated sum covers all allowances",
+     "risky": false,
+     "why": "States the fee clearly.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "extended on mutual agreement",
+     "risky": false,
+     "why": "Extended only if both agree.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-ap-leave-licence",
+   "title": "Leave and licence agreement, Law Department, Andhra Pradesh",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/in_english/Leave%20and%20License%20Agreement.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "repairs",
+     "evidence": "and charges including for repairs, electricity and water charges",
+     "risky": true,
+     "why": "The licensee pays every repair.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "for the due observance and performance of this Agreement with and to the licensor",
+     "risky": true,
+     "why": "Nothing says when the deposit comes back.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall not have or claim any tenancy or any other right",
+     "risky": true,
+     "why": "No tenant protection.",
+     "checked": false
+    },
+    {
+     "clause": "use",
+     "evidence": "in no manner cause nuisance, damage, disturbance, annoyance",
+     "risky": false,
+     "why": "An ordinary rule.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "in normal wear and tear condition",
+     "risky": false,
+     "why": "Ordinary wear is accepted.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-goa-model-lease",
+   "title": "Model lease deed, Government of Goa",
+   "url": "https://www.goa.gov.in/wp-content/uploads/2017/10/Lease-Deed.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "per day till the possession is given by the Lessee",
+     "risky": true,
+     "why": "A daily charge for staying on.",
+     "checked": false
+    },
+    {
+     "clause": "use",
+     "evidence": "in whole or in part, under any circumstances",
+     "risky": true,
+     "why": "No subletting, even with permission.",
+     "checked": false
+    },
+    {
+     "clause": "repairs",
+     "evidence": "the major repair shall be carried out by the Lessor at his own costs",
+     "risky": false,
+     "why": "Large repairs are the landlord's.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "The security shall be refunded by the Lessor to the Lessee at the time of receiving back",
+     "risky": false,
+     "why": "The deposit comes back on leaving.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "the Lessor shall pay the house tax and other dues",
+     "risky": false,
+     "why": "The landlord pays the property tax.",
+     "checked": false
+    },
+    {
+     "clause": "entry",
+     "evidence": "for inspection and to carry out the repairs etc. at reasonable time",
+     "risky": false,
+     "why": "Entry at reasonable times.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-startup-commercial",
+   "title": "Commercial lease, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/Commercial%20Lease%20Agreement.docx",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "the Lessor shall have the right to terminate this agreement at any point of time during the period of the lease",
+     "risky": true,
+     "why": "The landlord can end the lease at any time.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "The Lessee will pay property taxes in respect of the demised premises",
+     "risky": true,
+     "why": "The owner's tax is passed on to the tenant.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "agrees to indemnify and hold harmless the Lessor for all its business activities",
+     "risky": true,
+     "why": "No limit on what the tenant covers.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "are subject to future change by the Lessor after the expiry of the Lease Period",
+     "risky": true,
+     "why": "The landlord can change the terms with 30 days of notice.",
+     "checked": false
+    },
+    {
+     "clause": "entry",
+     "evidence": "to enter and inspect the premises as per their convenience",
+     "risky": true,
+     "why": "No notice before entry.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "shall be refunded to the Lessee within 10 days after the premises have been completely vacated",
+     "risky": false,
+     "why": "A short, fixed time for the refund.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "A written accounting of said charges shall be presented to Lessee",
+     "risky": false,
+     "why": "Deductions must be explained.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-startup-model-lease",
+   "title": "Model house lease, Startup India",
+   "url": "https://www.startupindia.gov.in/content/dam/invest-india/Templates/public/Tools_templates/internal_templates/in_english/more_contracts/Model-Lease-Agreement.docx",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "deposit",
+     "evidence": "shall be forfeited by the Tenant should Tenant breach any of the terms",
+     "risky": true,
+     "why": "Any breach costs the whole deposit.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "Landlord is entitled to double rent",
+     "risky": true,
+     "why": "Double rent for staying on.",
+     "checked": false
+    },
+    {
+     "clause": "entry",
+     "evidence": "enter the Schedule House by any means without liability",
+     "risky": true,
+     "why": "The landlord may break in.",
+     "checked": false
+    },
+    {
+     "clause": "entry",
+     "evidence": "is unoccupied for a period of two (2) consecutive weeks",
+     "risky": true,
+     "why": "A two-week holiday can count as leaving for good.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "Tenant hereby releases Landlord from any loss, suit, claim",
+     "risky": true,
+     "why": "The tenant gives up claims about security.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "for any amount that is more than five (5) days late",
+     "risky": false,
+     "why": "Five days of grace.",
+     "checked": false
+    },
+    {
+     "clause": "repairs",
+     "evidence": "shall use its best efforts to repair or replace such damaged or defective area",
+     "risky": false,
+     "why": "The landlord repairs other damage.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "there shall be an abatement of rent corresponding with the time",
+     "risky": false,
+     "why": "No rent while the house can't be used.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-wb-model-lease",
+   "title": "Model lease with rent and premium, West Bengal",
+   "url": "https://wbregistration.gov.in/(S(cj21zhocwkn1jhplqempe4ew))/Help/Model_Lease_with_Rent_and_Premium.doc",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "payment",
+     "evidence": "one time premium amount of INR",
+     "risky": true,
+     "why": "A payment that never comes back.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "compounded monthly",
+     "risky": true,
+     "why": "18 percent a year on top of a late fee, after three days.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "in the event of a sale of the Premises",
+     "risky": true,
+     "why": "A sale ends the lease with 30 days of notice.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "will not be liable for any loss or damage of any property or injury or death",
+     "risky": true,
+     "why": "The landlord is never liable, even for injury.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "failure to pay any installment of rent or any other amount hereunder on the date on which the same is due",
+     "risky": true,
+     "why": "One late day is a default that can end the lease.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "shall promptly be returned to the Lessee after the termination of this Lease",
+     "risky": false,
+     "why": "The deposit is returned.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "Either party may terminate this Lease upon 30 days prior written notice",
+     "risky": false,
+     "why": "Both sides can leave.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "accepts full and sole responsibility for the payment of all taxes",
+     "risky": false,
+     "why": "The landlord pays the property tax.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-cerc-leased",
+   "title": "Lease of a home for staff, Central Electricity Regulatory Commission",
+   "url": "http://www.cercind.gov.in/08022007/Leased_accommodation-final.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": [
+    5,
+    7
+   ],
+   "labels": [
+    {
+     "clause": "early_exit",
+     "evidence": "terminate the lease at any time during the initial or renewed term",
+     "risky": false,
+     "why": "The tenant can leave with a month of notice.",
+     "checked": false
+    },
+    {
+     "clause": "repairs",
+     "evidence": "shall effect all major repairs",
+     "risky": false,
+     "why": "Large repairs are the landlord's.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "shall pay all taxes, rates, license fees, ground rent",
+     "risky": false,
+     "why": "The landlord pays the taxes.",
+     "checked": false
+    },
+    {
+     "clause": "repairs",
+     "evidence": "thereafter once in two years",
+     "risky": false,
+     "why": "The landlord paints every two years.",
+     "checked": false
+    },
+    {
+     "clause": "renewal",
+     "evidence": "shall be entitled to renew the lease for a further period",
+     "risky": false,
+     "why": "The tenant can renew.",
+     "checked": false
+    },
+    {
+     "clause": "use",
+     "evidence": "without the consent of the Lessor",
+     "risky": false,
+     "why": "Ordinary limits on subletting and building.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-cgst-jaipur-sla",
+   "title": "Standard lease to the Government of India, read as the owner",
+   "url": "http://cgstjaipur.gov.in/Attachments/e1681a77-98c6-429c-a648-2344e66e8240.pdf",
+   "kind": "rental",
+   "side": "supplier",
+   "pages": [
+    20,
+    22
+   ],
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "shall be entitled to terminate the lease at any time giving to the Lessor three months",
+     "risky": true,
+     "why": "Only the tenant can leave early.",
+     "checked": false
+    },
+    {
+     "clause": "use",
+     "evidence": "shall have the right to sublet the whole or any part",
+     "risky": true,
+     "why": "Subletting without asking the owner.",
+     "checked": false
+    },
+    {
+     "clause": "repairs",
+     "evidence": "may cause the repairs specified in the notice to be executed at the expense of the Lessor",
+     "risky": true,
+     "why": "The tenant can repair and deduct the cost.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "shall not be responsible for any structural damage which may occur",
+     "risky": true,
+     "why": "The owner bears structural damage.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "is not liable to revision during the period of lease",
+     "risky": true,
+     "why": "The rent stays the same for three years.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "shall pay all charges in respect of electricity power, light and water",
+     "risky": false,
+     "why": "The tenant pays for what it uses.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "shall be entitled to recover additional levies, paid on account of enhancement in taxes",
+     "risky": false,
+     "why": "New taxes can be passed on.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-chhattisgarh",
+   "title": "Office lease template, Chhattisgarh",
+   "url": "https://ngdrs.gov.in/NGDRS_Website/templates/chhattisgarh/Lease%20Deed%20Format_English.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "shall be required to pay compensation to the Lessor at the rate",
+     "risky": true,
+     "why": "A daily charge, on top of the rent, for staying on.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "Future increase on the maintenance charges, if any, shall be borne and paid by the Lessee",
+     "risky": true,
+     "why": "Maintenance can rise without a limit.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "shall not have the option to terminate the Lease during the entire Lease period",
+     "risky": false,
+     "why": "The landlord is tied in, the tenant is not.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "interest at the rate of 2% (Two Percent) per month",
+     "risky": false,
+     "why": "The landlord pays for a late refund.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "shall be borne and paid by the Lessor alone",
+     "risky": false,
+     "why": "The landlord pays the property tax.",
+     "checked": false
+    },
+    {
+     "clause": "entry",
+     "evidence": "for inspection as per mutual convenience of both the parties by giving sufficient notice",
+     "risky": false,
+     "why": "Entry with notice.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall always be subject to the Lease in favour of the Lessee",
+     "risky": false,
+     "why": "A sale does not end the lease.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-crda-lease",
+   "title": "Agreement for a lease of land, Andhra Pradesh capital region",
+   "url": "https://crda.ap.gov.in/APCRDACOMMUNI/MEDIA/APCRDADOCS/Environment/ModelDocuments/2%20Agreement%20to%20Lease.PDF",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "shall remain forfeited towards the use and occupation",
+     "risky": true,
+     "why": "The premium is lost when the land is given back.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "any further amount or dues as may be notified by the LESSOR",
+     "risky": true,
+     "why": "Later costs can be passed on without a limit.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "the decision of the LESSOR shall be final and binding on the LESSEE",
+     "risky": true,
+     "why": "One side decides disputes.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "any other conditions as may be imposed in course of time",
+     "risky": true,
+     "why": "The landlord can add conditions.",
+     "checked": false
+    },
+    {
+     "clause": "renewal",
+     "evidence": "at the sole discretion of the LESSOR and upon execution of a renewal lease deed",
+     "risky": true,
+     "why": "Renewal is up to the landlord.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "treated as an encroacher and a trespasser",
+     "risky": true,
+     "why": "Any breach can end the lease, with the buildings.",
+     "checked": false
+    },
+    {
+     "clause": "entry",
+     "evidence": "to view the conditions thereof upon reasonable notice",
+     "risky": false,
+     "why": "Entry with notice.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-ctu-atm",
+   "title": "Licence for a cash machine at a bus station, Chandigarh",
+   "url": "https://chdctu.gov.in/files/2023-05/5928ATMISBT43.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": [
+    2,
+    6
+   ],
+   "labels": [
+    {
+     "clause": "payment",
+     "evidence": "1% of the outstanding license fee per day",
+     "risky": true,
+     "why": "One percent a day is 365 percent a year.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "six years with an annual increase of 10%",
+     "risky": true,
+     "why": "Ten percent more every year.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "at liberty to terminate the licence by giving 15 days",
+     "risky": true,
+     "why": "Fifteen days of notice, without a reason.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "may forfeit the security deposit either in full or in part along with interest",
+     "risky": true,
+     "why": "Any breach can cost the whole deposit.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "shall have a lien on all the belongings and properties of the licensee",
+     "risky": true,
+     "why": "The licensor can hold the bank's things.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "The loss thus caused to Department on re-allotment",
+     "risky": true,
+     "why": "Leaving early means paying the licensor's loss.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "neither party shall have the right to claim damages from the other",
+     "risky": false,
+     "why": "Both can leave after six months of force majeure.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-ctu-6946",
+   "title": "Licence for a hall at a bus station, Chandigarh",
+   "url": "https://chdctu.gov.in/files/2023-06/6946.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": [
+    4,
+    8
+   ],
+   "labels": [
+    {
+     "clause": "payment",
+     "evidence": "1% of the outstanding license fee per day",
+     "risky": true,
+     "why": "One percent a day is 365 percent a year.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "shall continue to run the contract on payment of monthly rent till the alternative arrangement is made",
+     "risky": true,
+     "why": "Rent goes on after notice until someone else is found.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall be at liberty to terminate the licence by giving 15 days",
+     "risky": true,
+     "why": "Fifteen days of notice, without a reason.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "shall not be responsible at any manner in case of loss",
+     "risky": true,
+     "why": "The licensor is never liable.",
+     "checked": false
+    },
+    {
+     "clause": "use",
+     "evidence": "sublet the contract to any other person",
+     "risky": false,
+     "why": "An ordinary limit on subletting.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-ctu-taxi",
+   "title": "Licence for a taxi stand, Chandigarh",
+   "url": "https://chdctu.gov.in/files/2021-05/3433TaxiStand17.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": [
+    7,
+    10
+   ],
+   "labels": [
+    {
+     "clause": "payment",
+     "evidence": "2% of the outstanding licence fee per month",
+     "risky": true,
+     "why": "24 percent a year for late payment.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "shall continue to provide services as here to before till alternative arrangement is made",
+     "risky": true,
+     "why": "Work goes on after notice.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "forfeit the whole or part of the security deposited by the licensee along with interest",
+     "risky": true,
+     "why": "A breach can cost the whole deposit.",
+     "checked": false
+    },
+    {
+     "clause": "liability",
+     "evidence": "keep it harmless from all claims, demands, action",
+     "risky": true,
+     "why": "No limit on what the licensee covers.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "annual increase of 5% of the immediately preceding monthly license fee",
+     "risky": false,
+     "why": "A known, moderate increase.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-kerala-templates",
+   "title": "Lease deed template, Registration Department, Kerala",
+   "url": "https://registration.kerala.gov.in/wp-content/uploads/2021/03/Template-for-documents.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": [
+    39,
+    40
+   ],
+   "labels": [
+    {
+     "clause": "payment",
+     "evidence": "in respect of this lease deed and duplicate thereof shall be borne and paid by the lessee",
+     "risky": true,
+     "why": "The tenant pays all costs of the deed.",
+     "checked": false
+    },
+    {
+     "clause": "use",
+     "evidence": "should not sub-let, transfer, assign or part with possession",
+     "risky": false,
+     "why": "An ordinary limit on subletting.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "individually have the right to terminate this lease agreement",
+     "risky": false,
+     "why": "Both sides can leave.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "section 108 of Indian Transfer of property Act",
+     "risky": false,
+     "why": "The rights in the law stay in force.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-kerala-maritime",
+   "title": "Lease of port property, Kerala Maritime Board",
+   "url": "https://kmb.kerala.gov.in/uploads/finance_reports/1729667777Rental_Lease_Agreement_Final_Draft.pdf",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "repairs",
+     "evidence": "shall bear the cost of entire capital and revenue expenditure",
+     "risky": true,
+     "why": "The tenant pays even for large building work.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "be liable to bear and pay the present and future Municipal Tax, Property Tax",
+     "risky": true,
+     "why": "The owner's tax is passed on to the tenant.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "The Security Deposit shall be forfeited and shall be utilised by LESSOR",
+     "risky": true,
+     "why": "A month of unpaid rent can cost the whole deposit.",
+     "checked": false
+    },
+    {
+     "clause": "renewal",
+     "evidence": "to revise the lease rent after taking into consideration",
+     "risky": true,
+     "why": "The new rent can depend on the tenant's profit.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall be indemnified with loss incurred due to the premature termination",
+     "risky": false,
+     "why": "Compensation if the landlord ends it early.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "shall have the sole option to terminate this Lease Agreement at any time upon thirty (30) days written notice",
+     "risky": false,
+     "why": "The tenant can leave if the landlord is at fault.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-ndmc-allotment",
+   "title": "Terms for shops, New Delhi Municipal Council",
+   "url": "https://www.ndmc.gov.in/downloads/DownloadableForms/Forms/Estate/Terms%20and%20conditions%20of%20allotment.doc",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "termination",
+     "evidence": "revocable at any time without assigning any reasons",
+     "risky": true,
+     "why": "The council can end it at any time.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "shall not call in question or raise any dispute regarding quantum of licence fee",
+     "risky": true,
+     "why": "Questioning the fee in court cancels the licence.",
+     "checked": false
+    },
+    {
+     "clause": "payment",
+     "evidence": "The licence fee will commence from the said date irrespective of the date of actual taking over",
+     "risky": true,
+     "why": "The fee starts before the shop can be used.",
+     "checked": false
+    },
+    {
+     "clause": "deposit",
+     "evidence": "No interest will be payable on this deposit",
+     "risky": true,
+     "why": "Eight months of fees held without interest.",
+     "checked": false
+    },
+    {
+     "clause": "price_changes",
+     "evidence": "enhancement of licence fee every financial year as per policy of the Council",
+     "risky": true,
+     "why": "Yearly increases without a stated limit.",
+     "checked": false
+    },
+    {
+     "clause": "early_exit",
+     "evidence": "surrendering the licensed premises before the expiry of the term of licence",
+     "risky": false,
+     "why": "The shopkeeper can leave with a month of notice.",
+     "checked": false
+    },
+    {
+     "clause": "repairs",
+     "evidence": "shall carry out annual repair to the licensed premises",
+     "risky": false,
+     "why": "The council does the yearly work.",
+     "checked": false
+    }
+   ]
+  },
+  {
+   "name": "rent-fsez-lease",
+   "title": "Factory land lease, Falta Special Economic Zone",
+   "url": "https://fsez.gov.in/repo/Draft%20Lease%20Deed.doc",
+   "kind": "rental",
+   "side": "customer",
+   "pages": null,
+   "labels": [
+    {
+     "clause": "price_changes",
+     "evidence": "reserves the right to the revise the rent as decided by Falta SEZ Authority from time to time",
+     "risky": true,
+     "why": "Rent can rise at any time, without a limit.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall stand ipso facto determined without any right to compensation",
+     "risky": true,
+     "why": "The lease can end by itself, without compensation.",
+     "checked": false
+    },
+    {
+     "clause": "disputes",
+     "evidence": "Such act cannot be challenged in any Court",
+     "risky": true,
+     "why": "Gives up the right to go to court. Section 28 of the Contract Act limits this.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "shall have right to auction the same",
+     "risky": true,
+     "why": "The landlord can sell the tenant's machines.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "on the basis of the costs of construction of the building less depreciation",
+     "risky": true,
+     "why": "The landlord can take over the building at its own valuation.",
+     "checked": false
+    },
+    {
+     "clause": "termination",
+     "evidence": "for the period under lease and upto period so extended subsequently without any interruption",
+     "risky": false,
+     "why": "Undisturbed use while the terms are kept.",
+     "checked": false
+    }
+   ]
+  }
+ ]
+}

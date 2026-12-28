@@ -1,0 +1,232 @@
+{
+ "passages": {
+  "right": 950,
+  "flagged": 1324,
+  "real": 1620,
+  "precision": 0.718,
+  "recall": 0.586,
+  "f1": 0.645
+ },
+ "contracts": {
+  "right": 539,
+  "flagged": 623,
+  "real": 691,
+  "precision": 0.865,
+  "recall": 0.78,
+  "f1": 0.82
+ },
+ "categories": {
+  "Renewal Term": {
+   "right": 24,
+   "flagged": 29,
+   "real": 26,
+   "precision": 0.828,
+   "recall": 0.923,
+   "f1": 0.873
+  },
+  "Notice Period To Terminate Renewal": {
+   "right": 12,
+   "flagged": 14,
+   "real": 16,
+   "precision": 0.857,
+   "recall": 0.75,
+   "f1": 0.8
+  },
+  "Termination For Convenience": {
+   "right": 20,
+   "flagged": 24,
+   "real": 29,
+   "precision": 0.833,
+   "recall": 0.69,
+   "f1": 0.755
+  },
+  "Post-Termination Services": {
+   "right": 19,
+   "flagged": 37,
+   "real": 29,
+   "precision": 0.514,
+   "recall": 0.655,
+   "f1": 0.576
+  },
+  "Governing Law": {
+   "right": 81,
+   "flagged": 82,
+   "real": 83,
+   "precision": 0.988,
+   "recall": 0.976,
+   "f1": 0.982
+  },
+  "Anti-Assignment": {
+   "right": 66,
+   "flagged": 68,
+   "real": 72,
+   "precision": 0.971,
+   "recall": 0.917,
+   "f1": 0.943
+  },
+  "Change Of Control": {
+   "right": 12,
+   "flagged": 15,
+   "real": 26,
+   "precision": 0.8,
+   "recall": 0.462,
+   "f1": 0.585
+  },
+  "Non-Compete": {
+   "right": 15,
+   "flagged": 18,
+   "real": 23,
+   "precision": 0.833,
+   "recall": 0.652,
+   "f1": 0.732
+  },
+  "Exclusivity": {
+   "right": 20,
+   "flagged": 26,
+   "real": 33,
+   "precision": 0.769,
+   "recall": 0.606,
+   "f1": 0.678
+  },
+  "No-Solicit Of Customers": {
+   "right": 3,
+   "flagged": 3,
+   "real": 7,
+   "precision": 1.0,
+   "recall": 0.429,
+   "f1": 0.6
+  },
+  "No-Solicit Of Employees": {
+   "right": 10,
+   "flagged": 10,
+   "real": 10,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  "Non-Disparagement": {
+   "right": 1,
+   "flagged": 1,
+   "real": 7,
+   "precision": 1.0,
+   "recall": 0.143,
+   "f1": 0.25
+  },
+  "Rofr/Rofo/Rofn": {
+   "right": 13,
+   "flagged": 17,
+   "real": 17,
+   "precision": 0.765,
+   "recall": 0.765,
+   "f1": 0.765
+  },
+  "Most Favored Nation": {
+   "right": 0,
+   "flagged": 0,
+   "real": 3,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "Minimum Commitment": {
+   "right": 27,
+   "flagged": 36,
+   "real": 32,
+   "precision": 0.75,
+   "recall": 0.844,
+   "f1": 0.794
+  },
+  "Volume Restriction": {
+   "right": 8,
+   "flagged": 17,
+   "real": 17,
+   "precision": 0.471,
+   "recall": 0.471,
+   "f1": 0.471
+  },
+  "Ip Ownership Assignment": {
+   "right": 16,
+   "flagged": 20,
+   "real": 23,
+   "precision": 0.8,
+   "recall": 0.696,
+   "f1": 0.744
+  },
+  "License Grant": {
+   "right": 43,
+   "flagged": 46,
+   "real": 50,
+   "precision": 0.935,
+   "recall": 0.86,
+   "f1": 0.896
+  },
+  "Irrevocable Or Perpetual License": {
+   "right": 9,
+   "flagged": 11,
+   "real": 13,
+   "precision": 0.818,
+   "recall": 0.692,
+   "f1": 0.75
+  },
+  "Audit Rights": {
+   "right": 34,
+   "flagged": 37,
+   "real": 38,
+   "precision": 0.919,
+   "recall": 0.895,
+   "f1": 0.907
+  },
+  "Uncapped Liability": {
+   "right": 7,
+   "flagged": 7,
+   "real": 13,
+   "precision": 1.0,
+   "recall": 0.538,
+   "f1": 0.7
+  },
+  "Cap On Liability": {
+   "right": 43,
+   "flagged": 45,
+   "real": 44,
+   "precision": 0.956,
+   "recall": 0.977,
+   "f1": 0.966
+  },
+  "Liquidated Damages": {
+   "right": 9,
+   "flagged": 9,
+   "real": 14,
+   "precision": 1.0,
+   "recall": 0.643,
+   "f1": 0.783
+  },
+  "Warranty Duration": {
+   "right": 3,
+   "flagged": 5,
+   "real": 10,
+   "precision": 0.6,
+   "recall": 0.3,
+   "f1": 0.4
+  },
+  "Insurance": {
+   "right": 27,
+   "flagged": 28,
+   "real": 32,
+   "precision": 0.964,
+   "recall": 0.844,
+   "f1": 0.9
+  },
+  "Covenant Not To Sue": {
+   "right": 17,
+   "flagged": 18,
+   "real": 24,
+   "precision": 0.944,
+   "recall": 0.708,
+   "f1": 0.81
+  }
+ },
+ "test_contracts": 102,
+ "ms_per_contract": 7.5,
+ "megabytes": 4.4,
+ "training_minutes": 0.1
+}

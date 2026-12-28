@@ -30,7 +30,7 @@ function Page() {
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/login" className="text-primary underline">
+          <Link href="/login" className="font-semibold text-link underline underline-offset-4">
             Log in
           </Link>
         </>

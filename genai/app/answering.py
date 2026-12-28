@@ -20,11 +20,13 @@ Passages:
 HISTORY_LIMIT = 10
 
 
-def number_passages(passages: list[dict]) -> str:
+def number_passages(passages: list[dict], numbers: list[int] | None = None) -> str:
+    """The passages as the AI reads them, numbered from 1 or with the numbers they already have."""
     blocks = []
-    for number, passage in enumerate(passages, start=1):
+    for number, passage in zip(numbers or range(1, len(passages) + 1), passages, strict=True):
         page = f", page {int(passage['page'])}" if "page" in passage else ""
-        blocks.append(f"[{number}] ({passage['file_name']}{page})\n{passage['page_content']}")
+        note = f"{passage['note']}\nIt says: " if "note" in passage else ""
+        blocks.append(f"[{number}] ({passage['file_name']}{page})\n{note}{passage['page_content']}")
     return "\n\n".join(blocks)
 
 

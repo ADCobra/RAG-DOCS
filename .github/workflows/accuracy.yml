@@ -1,0 +1,51 @@
+name: Accuracy
+
+# Tests the AI again whenever its code changes, and fails if a score fell below
+# the accepted ones. Render only deploys when this passes (see render.yaml). To
+# block merging too, require the "accuracy" check in the branch rules on GitHub.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: accuracy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  accuracy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: genai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # A required check has to report every time, so this looks for changes
+      # itself. With a path filter, GitHub would wait forever for the result.
+      - name: Did anything that affects the AI change?
+        id: changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null &&
+            git diff --quiet "$BASE" HEAD -- app eval samples pyproject.toml uv.lock; then
+            echo "No, so the accepted scores still stand."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: astral-sh/setup-uv@v6
+        if: steps.changed.outputs.run
+      - run: uv sync --locked
+        if: steps.changed.outputs.run
+      - run: uv run python -m eval.gate
+        if: steps.changed.outputs.run
+        env:
+          PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}

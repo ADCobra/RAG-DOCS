@@ -46,11 +46,16 @@ class TestReview:
             ("Confidentiality", 3),
         ]
         assert result["rejected"] == 1
-        assert "Liability" in result["missing"] and "Renewal" not in result["missing"]
+        missing = {entry["label"]: entry["why"] for entry in result["missing"]}
+        assert missing["Early exit"] and missing["Liability"] is None and "Renewal" not in missing
+        # The ones that matter most come first.
+        assert [bool(entry["why"]) for entry in result["missing"]] == sorted(
+            (bool(entry["why"]) for entry in result["missing"]), reverse=True
+        )
 
     def test_the_chosen_side_and_page_labels_reach_the_model(self, model):
         model.json[DraftReview] = lambda messages: DraftReview(findings=[])
-        review(read_pages("v1.pdf", V1), "supplier", Usage())
+        review(read_pages("v1.pdf", V1), "supplier", Usage(), read_together=False)
         [(_, messages)] = model.asked
         assert "the supplier: the party that is paid" in messages[0]["content"]
         assert "<<page 4>>" in messages[1]["content"]
@@ -73,11 +78,19 @@ class TestCompare:
     def test_the_sample_versions(self):
         changes, unchanged = find_changes(read_pages("v1.pdf", V1), read_pages("v2.pdf", V2))
         kinds = [c["kind"] for c in changes]
-        assert (kinds.count("changed"), kinds.count("added"), kinds.count("removed")) == (13, 2, 1)
-        assert unchanged == 25
+        assert [kinds.count(kind) for kind in ("changed", "added", "removed", "moved")] == [13, 2, 1, 1]
+        assert unchanged == 24
         [removed] = [c for c in changes if c["kind"] == "removed"]
         assert "will not buy or trial" in " ".join(removed["old"]["quote"].split())
         assert removed["old"]["page"] == 4 and removed["new"] is None
+        [moved] = [c for c in changes if c["kind"] == "moved"]
+        assert moved["words"] == [
+            {"op": "same", "text": "Nothing in this agreement limits the liability of the Customer."}
+        ]
+        assert [(moved[side]["page"], moved[side]["section"]) for side in ("old", "new")] == [
+            (3, "7. Liability"),
+            (4, "11. General"),
+        ]
 
     def test_only_the_changed_words_are_marked(self):
         [change], _ = self.changes("1.1 Pay in 14 days please.", "1.1 Pay in 30 days please.")
@@ -88,10 +101,55 @@ class TestCompare:
             {"op": "same", "text": "days please."},
         ]
 
-    def test_renumbering_and_moved_line_breaks_are_not_changes(self):
+    def test_new_numbers_and_line_breaks_are_not_changes(self):
         old = "1.1 First clause here.\n1.2 Second clause\nis here.\n1.3 Third clause here."
-        new = "1.1 Third clause here.\n1.2 First clause\nhere.\n1.3 Second clause is here."
+        new = "2.1 First clause\nhere.\n2.2 Second clause is here.\n2.4 Third clause here."
         assert self.changes(old, new) == ([], 3)
+
+    def test_a_clause_that_only_changed_place_is_reported(self):
+        old = (
+            "1. Money\n1.1 Pay on time each month.\n1.2 No refunds are given.\n2. Other\n2.1 Be kind to all."
+        )
+        new = (
+            "1. Money\n1.1 Pay on time each month.\n2. Other\n2.1 Be kind to all.\n2.2 No refunds are given."
+        )
+        [change], unchanged = self.changes(old, new)
+        assert (change["kind"], change["clauses"], unchanged) == ("moved", 1, 4)
+        assert (change["old"]["section"], change["new"]["section"]) == ("1. Money", "2. Other")
+        assert change["new"]["quote"] == "2.2 No refunds are given."
+
+    def test_a_section_that_moved_is_one_change(self):
+        money = ["Money", "Pay the fee on time each month.", "No refunds are given for any reason."]
+        people = [
+            "People",
+            "Be kind to everyone here.",
+            "Tell us when you are ill or away.",
+            "Wear a badge at all times.",
+        ]
+
+        def write(*sections):
+            return "\n".join(
+                f"{n}. {title}\n" + "\n".join(f"{n}.{m} {text}" for m, text in enumerate(clauses, 1))
+                for n, (title, *clauses) in enumerate(sections, 1)
+            )
+
+        [change], unchanged = self.changes(write(money, people), write(people, money))
+        # The shorter section counts as the one that moved.
+        assert (change["kind"], change["clauses"], unchanged) == ("moved", 2, 4)
+        assert "Money Pay the fee" in change["words"][0]["text"]
+
+    def test_a_clause_can_move_and_change(self):
+        stays = ("Be kind to everyone you meet at work.", "Wear a badge where people can see it.")
+        old = f"1.1 Pay the whole fee within 14 days.\n1.2 {stays[0]}\n1.3 {stays[1]}"
+        new = f"1.1 {stays[0]}\n1.2 {stays[1]}\n1.3 Pay the whole fee within 3 days."
+        [change], unchanged = self.changes(old, new)
+        assert (change["kind"], change["moved"], unchanged) == ("changed", True, 2)
+
+    def test_removing_one_copy_of_a_repeated_clause_moves_nothing(self):
+        old = "1.1 Not used.\n1.2 Be kind to everyone.\n1.3 Not used.\n1.4 Wear a badge."
+        new = "1.1 Be kind to everyone.\n1.2 Not used.\n1.3 Wear a badge."
+        changes, unchanged = self.changes(old, new)
+        assert ([c["kind"] for c in changes], unchanged) == (["removed"], 3)
 
     def test_identical_documents(self):
         assert find_changes(read_pages("a.pdf", V1), read_pages("b.pdf", V1))[0] == []
@@ -116,7 +174,7 @@ class TestRoutes:
             "/api/v1/contracts/review", files={"file": ("v1.pdf", V1)}, data={"side": "customer"}
         ).json()
         assert body["result"]["findings"][0]["page"] == 1
-        assert body["metrics"]["calls"] == 1
+        assert body["metrics"]["calls"] == 2  # one to check the clauses, one to read them together
 
     def test_compare_adds_explanations(self, api, model):
         model.json[Explanations] = lambda messages: Explanations(
@@ -127,6 +185,8 @@ class TestRoutes:
         first, second = body["result"]["changes"][:2]
         assert first["title"] == "New date"
         assert "title" not in second
+        told = "".join(messages[1]["content"] for _, messages in model.asked)
+        assert 'same words, moved from "7. Liability" to "11. General"' in told
 
     def test_compare_survives_a_model_outage(self, api, model):
         def fail(messages):
@@ -135,7 +195,7 @@ class TestRoutes:
         model.json[Explanations] = fail
         files = {"old": ("v1.pdf", V1), "new": ("v2.pdf", V2)}
         response = api.post("/api/v1/contracts/compare", files=files, data={"side": "customer"})
-        assert response.status_code == 200 and len(response.json()["result"]["changes"]) == 16
+        assert response.status_code == 200 and len(response.json()["result"]["changes"]) == 17
 
     def test_text_and_errors(self, api):
         body = api.post("/api/v1/contracts/text", files={"file": ("a.txt", b"hello")}).json()
@@ -145,3 +205,10 @@ class TestRoutes:
             "/api/v1/contracts/review", files={"file": ("v1.pdf", V1)}, data={"side": "judge"}
         )
         assert bad_side.status_code == 422
+
+
+def test_clauses_after_number_99_are_split_too():
+    lines = [f"{n}. Service {n}\n{n}.1 The fee is due.\n{n}.2 It is\n120.50 pounds." for n in range(98, 103)]
+    clauses = [clause.text for clause in split_clauses([Page("\n".join(lines))])]
+    assert clauses[6:9] == ["100. Service 100", "100.1 The fee is due.", "100.2 It is 120.50 pounds."]
+    assert len(clauses) == 15

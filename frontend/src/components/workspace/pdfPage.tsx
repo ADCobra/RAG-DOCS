@@ -52,7 +52,7 @@ function PdfPage({
           pageNumber={page}
           width={width}
           loading={<Loader label="Opening the page" />}
-          className="shadow-[0_1px_2px_rgb(23_33_43/0.15),0_8px_24px_rgb(23_33_43/0.08)]"
+          className="overflow-hidden rounded-sm"
           customTextRenderer={renderText}
           onGetTextSuccess={({ items }) =>
             setText({
