@@ -1,4 +1,7 @@
-"""Turn the sample contracts into the PDFs that the app offers: uv run python -m samples.build"""
+"""Turn the sample contracts into the PDFs that the app offers: uv run python -m samples.build
+
+The backend uses them for a live review, and the frontend for the saved one.
+"""
 
 import html
 import re
@@ -7,7 +10,8 @@ from pathlib import Path
 import fitz
 
 HERE = Path(__file__).parent
-OUTPUT = HERE.parent.parent / "backend" / "samples"
+PROJECT = HERE.parent.parent
+OUTPUTS = (PROJECT / "backend" / "samples", PROJECT / "frontend" / "public" / "sample")
 
 CSS = """
 body { font-family: serif; font-size: 10.5pt; line-height: 1.45; }
@@ -34,7 +38,9 @@ def render(markdown: str) -> bytes:
 
 
 if __name__ == "__main__":
-    OUTPUT.mkdir(exist_ok=True)
     for source in sorted(HERE.glob("*.md")):
-        (OUTPUT / f"{source.stem}.pdf").write_bytes(render(source.read_text()))
+        content = render(source.read_text())
+        for folder in OUTPUTS:
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / f"{source.stem}.pdf").write_bytes(content)
         print("wrote", source.stem)

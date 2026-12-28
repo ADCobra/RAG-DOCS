@@ -1,8 +1,14 @@
 """Check that text the model claims to quote is really in the document."""
 
-import unicodedata
+from __future__ import annotations
 
-from app.parsing import Page
+import unicodedata
+from array import array
+from functools import lru_cache
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from app.parsing import Page
 
 MIN_LENGTH = 12
 _SAME = str.maketrans(
@@ -10,28 +16,36 @@ _SAME = str.maketrans(
 )
 
 
-def _compact(text: str) -> tuple[str, list[int]]:
+@lru_cache(maxsize=4096)
+def _plain(original: str) -> str:
+    """What one character becomes. Remembered, because a long contract has only about 100 different ones."""
+    changed = unicodedata.normalize("NFKC", original).translate(_SAME).lower()
+    return "".join(c for c in changed if not c.isspace() and c != "\u00ad")
+
+
+def compact_with_origins(text: str) -> tuple[str, array]:
     """Lower-case text without spaces, and where each character came from.
 
     Line breaks and spacing differ between a PDF and a quote of it, so
     comparing without them avoids rejecting honest quotes.
     """
-    characters, origins = [], []
-    for position, original in enumerate(text):
-        for character in unicodedata.normalize("NFKC", original).translate(_SAME).lower():
-            if not character.isspace() and character != "\u00ad":
-                characters.append(character)
-                origins.append(position)
-    return "".join(characters), origins
+    pieces = [_plain(original) for original in text]
+    origins = array("I", (position for position, piece in enumerate(pieces) for _ in piece))
+    return "".join(pieces), origins
+
+
+def compact(text: str) -> str:
+    """Text reduced to what matters when comparing two copies of it."""
+    return "".join(map(_plain, text))
 
 
 def locate(quote: str, pages: list[Page]) -> tuple[int | None, str] | None:
     """The page number and exact wording of a quote, or None if it isn't in the document."""
-    wanted, _ = _compact(quote.strip().strip("\"'\u201c\u201d"))
+    wanted = compact(quote.strip().strip("\"'\u201c\u201d"))
     if len(wanted) < MIN_LENGTH:
         return None
     for page in pages:
-        text, origins = _compact(page.text)
+        text, origins = page.compact
         start = text.find(wanted)
         if start >= 0:
             return page.number, page.text[origins[start] : origins[start + len(wanted) - 1] + 1]

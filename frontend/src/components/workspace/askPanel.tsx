@@ -12,6 +12,7 @@ import { addMessages } from "@/store/slices/chatSlice";
 import { AppDispatch, RootState } from "@/store/store";
 import { chat, messageT, sourceT, stepT } from "@/store/types/chatTypes";
 import { Button } from "../ui/button";
+import { Textarea } from "../ui/textarea";
 import { OpenQuote } from "./types";
 
 const VERDICTS = {
@@ -21,9 +22,16 @@ const VERDICTS = {
   unchecked: "Could not be checked, so verify it yourself",
 };
 
+const LOOKUPS = { search: "Searched for", words: "Looked for the exact words", clause: "Read clause" };
+
 const describe = (step: stepT) => {
-  if (step.kind === "search") return `Searched for ${step.detail.map((q) => `“${q}”`).join(", ")}`;
-  if (step.kind === "read") return `Read ${step.detail} ${step.detail === 1 ? "passage" : "passages"}`;
+  if (step.kind === "dates") return "Looked at the dates in the contract";
+  if (step.kind === "search" || step.kind === "words" || step.kind === "clause") {
+    const about = [step.detail].flat().map((q) => (step.kind === "clause" ? q : `“${q}”`)).join(", ");
+    return `${LOOKUPS[step.kind]} ${about}`;
+  }
+  if (step.kind === "read")
+    return `Read ${step.detail} ${step.detail === 1 ? "passage" : "passages"}`;
   return "Checked the answer against them";
 };
 
@@ -77,7 +85,7 @@ function Answer({
                 type="button"
                 aria-label={`Open source ${number}: ${place(source)}`}
                 onClick={() => onSource?.(source)}
-                className="mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-sm bg-primary/10 px-1 align-text-top text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground"
+                className="mx-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-sm bg-primary px-1 align-text-top text-xs font-bold transition-colors hover:bg-foreground hover:text-background"
               >
                 {children}
               </button>
@@ -85,19 +93,16 @@ function Answer({
           },
         }}
       >
-        {linkCitations(text, sources.map((s) => s.number))}
+        {linkCitations(
+          text,
+          sources.map((s) => s.number),
+        )}
       </ReactMarkdown>
     </div>
   );
 }
 
-function Reply({
-  message,
-  onSource,
-}: {
-  message: messageT;
-  onSource: (source: sourceT) => void;
-}) {
+function Reply({ message, onSource }: { message: messageT; onSource: (source: sourceT) => void }) {
   const { sources = [], steps = [], verdict } = message.metadata ?? {};
   const note = verdict && VERDICTS[verdict];
   return (
@@ -110,7 +115,7 @@ function Reply({
               <button
                 type="button"
                 onClick={() => onSource(s)}
-                className="text-left text-primary underline underline-offset-2 hover:no-underline"
+                className="swipe text-left font-medium text-link underline underline-offset-4"
               >
                 {s.number}. {place(s)}
               </button>
@@ -130,9 +135,7 @@ function Reply({
       )}
       {steps.length > 0 && (
         <details className="text-sm">
-          <summary className="cursor-pointer text-muted-foreground">
-            How this was answered
-          </summary>
+          <summary className="text-muted-foreground">How this was answered</summary>
           <div className="mt-2">
             <Steps steps={steps} />
           </div>
@@ -142,7 +145,10 @@ function Reply({
   );
 }
 
-function AskPanel({ chat, onOpen }: { chat: chat; onOpen: OpenQuote }) {
+const bubble =
+  "ml-auto w-fit max-w-[90%] rounded-lg rounded-br-sm bg-desk px-4 py-2.5 font-medium break-words";
+
+function AskPanel({ chat, saved, onOpen }: { chat: chat; saved: boolean; onOpen: OpenQuote }) {
   const { chatMessages } = useSelector((state: RootState) => state.chat);
   const dispatch = useDispatch<AppDispatch>();
   const [input, setInput] = useState("");
@@ -208,17 +214,17 @@ function AskPanel({ chat, onOpen }: { chat: chat; onOpen: OpenQuote }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-5">
+      <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:p-6">
         {chatMessages.length === 0 && !live && (
-          <div className="space-y-3">
-            <p>Ask anything about the documents. For example:</p>
+          <div className="space-y-4">
+            <h2 className="display text-3xl">Ask anything about the documents</h2>
             <ul className="space-y-2">
               {suggestions.map((s) => (
                 <li key={s}>
                   <button
                     type="button"
                     onClick={() => ask(s)}
-                    className="w-full rounded-md border px-3 py-2 text-left text-sm hover:border-primary"
+                    className="swipe w-full rounded-lg border-2 px-4 py-3 text-left"
                   >
                     {s}
                   </button>
@@ -229,29 +235,23 @@ function AskPanel({ chat, onOpen }: { chat: chat; onOpen: OpenQuote }) {
         )}
         {chatMessages.map((m) =>
           m.role === "user" ? (
-            <p key={m._id} className="rounded-md bg-muted px-3 py-2 font-semibold break-words">
+            <p key={m._id} className={bubble}>
               {m.content}
             </p>
           ) : (
-            <Reply
-              key={m._id}
-              message={m}
-              onSource={(source) => openSource(source, m.content)}
-            />
+            <Reply key={m._id} message={m} onSource={(source) => openSource(source, m.content)} />
           ),
         )}
         {live && (
           <>
-            <p className="rounded-md bg-muted px-3 py-2 font-semibold break-words">
-              {live.question}
-            </p>
+            <p className={bubble}>{live.question}</p>
             <div className="space-y-3" aria-live="polite" aria-busy>
               {live.steps.length > 0 ? (
                 <Steps steps={live.steps} live />
               ) : (
                 <p className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Loader2 className="size-3.5 animate-spin" aria-hidden />
-                  Planning the search
+                  Deciding where to look
                 </p>
               )}
               {live.text && <Answer text={live.text} />}
@@ -260,32 +260,38 @@ function AskPanel({ chat, onOpen }: { chat: chat; onOpen: OpenQuote }) {
         )}
         <div ref={end} />
       </div>
-      <form
-        className="flex items-end gap-2 border-t p-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          ask(input);
-        }}
-      >
-        <textarea
-          rows={2}
-          maxLength={5000}
-          value={input}
-          aria-label="Your question"
-          placeholder="Ask about the contract"
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault();
-              ask(input);
-            }
+      {saved ? (
+        <p className="border-t-2 p-4 text-sm text-muted-foreground sm:px-6">
+          These answers are saved with the sample. To ask your own questions, open it live.
+        </p>
+      ) : (
+        <form
+          className="flex items-end gap-2 border-t-2 p-3 sm:p-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            ask(input);
           }}
-          className="flex-1 resize-none rounded-md border border-input px-3 py-2 outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        />
-        <Button type="submit" size="icon" aria-label="Ask" disabled={!!live || !input.trim()}>
-          <Send />
-        </Button>
-      </form>
+        >
+          <Textarea
+            rows={2}
+            maxLength={5000}
+            value={input}
+            aria-label="Your question"
+            placeholder="Ask about the contract"
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                ask(input);
+              }
+            }}
+            className="flex-1 resize-none md:text-base"
+          />
+          <Button type="submit" size="icon" aria-label="Ask" disabled={!!live || !input.trim()}>
+            <Send />
+          </Button>
+        </form>
+      )}
     </div>
   );
 }

@@ -1,0 +1,7 @@
+# Runs the whole app with placeholder AI replies, so it needs no Pinecone or Gemini key:
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up --build
+services:
+  rag-docs-genai:
+    command: python -m demo.serve 8000 0.0.0.0
+  rag-docs-worker:
+    command: python -m demo.serve worker

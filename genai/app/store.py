@@ -31,6 +31,11 @@ def embed(texts: list[str], input_type: str) -> list[list[float]]:
     return [item["values"] for item in result]
 
 
+@lru_cache(maxsize=64)
+def embed_question(question: str) -> list[float]:
+    return embed([question], "query")[0]
+
+
 def with_title(file_name: str, text: str) -> str:
     """Text used for matching. The name tells near-identical documents apart."""
     return f"{file_name}\n{text}"
@@ -56,14 +61,14 @@ def add_chunks(chunks: list[Chunk], *, chat_id: str, user_id: str, document_id: 
         index().upsert(vectors=vectors, namespace=settings.NAMESPACE)
 
 
-def search(chat_id: str, question: str, limit: int) -> list[dict]:
-    """The nearest chunks' metadata, best first."""
+def search(value: str, question: str, limit: int, field: str = "chat_id") -> list[dict]:
+    """The metadata of the nearest chunks whose `field` is `value`, best first."""
     # E5 embeds questions and passages differently, so the type matters.
     result = index().query(
-        vector=embed([question], "query")[0],
+        vector=embed_question(question),
         top_k=limit,
         namespace=settings.NAMESPACE,
-        filter={"chat_id": chat_id},
+        filter={field: value},
         include_metadata=True,
     )
     return [dict(match["metadata"]) for match in result["matches"]]

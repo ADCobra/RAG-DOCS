@@ -1,16 +1,22 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/*
+ * The look: warm paper, dark pen ink, and one highlighter.
+ *
+ * Yellow is for the main action and for the quote you are looking at. The three
+ * risk colors mean risk and nothing else.
+ */
 @theme inline {
   --font-sans: var(--font-grotesk);
-  --font-contract: var(--font-serif-text);
+  --font-serif: var(--font-newsreader);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-popover: var(--popover);
+  --color-popover: var(--paper);
   --color-popover-foreground: var(--foreground);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-foreground: var(--foreground);
   --color-secondary: var(--muted);
   --color-secondary-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -20,11 +26,17 @@
   --color-destructive: var(--high);
   --color-border: var(--border);
   --color-input: var(--input);
-  --color-ring: var(--primary);
+  --color-ring: var(--link);
+  --color-link: var(--link);
 
-  /* The desk is the page behind contracts; paper is what lies on it. */
+  /* The desk is the surface behind contracts; paper is what lies on it. */
   --color-desk: var(--desk);
   --color-paper: var(--paper);
+  /* Wide dark bands on the public pages. */
+  --color-band: var(--band);
+  --color-band-foreground: var(--background);
+  --color-band-muted: var(--band-muted);
+
   --color-high: var(--high);
   --color-high-soft: var(--high-soft);
   --color-medium: var(--medium);
@@ -32,40 +44,70 @@
   --color-low: var(--low);
   --color-low-soft: var(--low-soft);
 
-  --radius-sm: 3px;
-  --radius-md: 5px;
-  --radius-lg: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
 }
 
 :root {
-  --background: #fff;
-  --foreground: #17212b;
-  --popover: #fff;
-  --primary: #2443a6;
-  --primary-foreground: #fff;
-  --muted: #eff2f5;
-  --muted-foreground: #55626f;
-  --border: #d8dee4;
-  --input: #b9c2cb;
-  --desk: #e6eaee;
+  --background: #fbf8ee;
+  --foreground: #1b1930;
+  --primary: #ffe37a;
+  --muted: #f3eddd;
+  --muted-foreground: #5b576c;
+  --border: #e4ddc9;
+  --input: #8a8373;
+  --link: #3b34a8;
+  --desk: #efe8d6;
   --paper: #fff;
+  --band: #28245c;
+  --band-muted: #c9c5e6;
   --high: #b3261e;
-  --high-soft: #fbe3e0;
-  --medium: #8a5300;
-  --medium-soft: #fdeccb;
-  --low: #256043;
-  --low-soft: #dcefe4;
+  --high-soft: #fbe0dc;
+  --medium: #8a4600;
+  --medium-soft: #fddcb8;
+  --low: #1f6044;
+  --low-soft: #d8eedf;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring/60;
   }
   body {
     @apply bg-background text-foreground;
   }
   button:not(:disabled) {
     cursor: pointer;
+  }
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--foreground);
+  }
+}
+
+/* Headings are set in the same serif as the contracts, at its thin display size. */
+@utility display {
+  font-family: var(--font-newsreader), serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* A stroke of the highlighter runs across when the pointer is over it. */
+@utility swipe {
+  background-image: linear-gradient(var(--primary), var(--primary));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.25s ease-out;
+  &:hover {
+    background-size: 100% 100%;
   }
 }
 
@@ -76,20 +118,20 @@
 }
 mark {
   color: inherit;
-  background: rgb(255 214 64 / 0.45);
+  background: rgb(255 227 122 / 0.6);
 }
 mark.high {
   background: rgb(217 58 46 / 0.2);
 }
 mark.medium {
-  background: rgb(240 160 20 / 0.28);
+  background: rgb(240 140 20 / 0.26);
 }
 mark.low {
   background: rgb(46 140 92 / 0.18);
 }
 mark.active {
-  background: rgb(255 214 64 / 0.6);
-  box-shadow: 0 2px 0 rgb(23 33 43 / 0.75);
+  background: rgb(255 219 77 / 0.7);
+  box-shadow: 0 2px 0 var(--foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {

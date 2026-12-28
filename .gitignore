@@ -91,3 +91,6 @@ chromadb/
 # Docker
 ############################
 docker-compose.override.yml
+.local/
+genai/eval/data/
+genai/fineprint.db*

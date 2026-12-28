@@ -1,5 +1,6 @@
 import multer from "multer";
 import path from "path";
+import { ACCEPTED } from "../utils/fileTypes";
 import ErrorHandler from "../utils/errorHandler";
 
 export const MAX_FILES = 2;
@@ -10,10 +11,10 @@ const upload = multer({
   // Browsers send file names as UTF-8; without this "résumé.pdf" is garbled.
   defParamCharset: "utf8",
   fileFilter: (_req, file, done) => {
-    if ([".pdf", ".docx", ".txt"].includes(path.extname(file.originalname).toLowerCase())) {
+    if (ACCEPTED.includes(path.extname(file.originalname).toLowerCase())) {
       done(null, true);
     } else {
-      done(new ErrorHandler("Only PDF, DOCX and TXT files are supported", 400));
+      done(new ErrorHandler("Only PDF, DOCX, TXT and photo files are supported", 400));
     }
   },
 });

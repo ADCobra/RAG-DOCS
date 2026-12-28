@@ -7,6 +7,12 @@ interface IUser {
   email: string;
   password: string;
   provider: "local" | "google" | "guest";
+  /** What to look for in every contract, such as "flag any notice period over 30 days". */
+  rules: string[];
+  /** The last request, to within a few minutes. Guests who stay away are erased. */
+  lastSeenAt?: Date;
+  /** A guest whose data is being removed. The account no longer works. */
+  erasing?: boolean;
   createdAt: Date;
   updatedAt: Date;
   comparePassword(password: string): Promise<boolean>;
@@ -32,9 +38,13 @@ const userSchema = new mongoose.Schema<IUser>({
     enum: ["local", "google", "guest"],
     default: "local",
   },
+  rules: { type: [String], default: [] },
+  lastSeenAt: Date,
+  erasing: Boolean,
 }, {
   timestamps: true,
 });
+userSchema.index({ provider: 1, lastSeenAt: 1 });
 
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) {

@@ -1,18 +1,12 @@
 /** A small button that opens a quote in the document viewer. */
-function PageLink({
-  children,
-  onClick,
-}: {
-  children: React.ReactNode;
-  onClick: () => void;
-}) {
+function PageLink({ page, children, onClick }: { page?: number | null; children?: React.ReactNode; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="text-sm font-semibold text-primary underline underline-offset-2 hover:no-underline"
+      className="swipe rounded-sm text-sm font-semibold text-link underline decoration-2 underline-offset-4"
     >
-      {children}
+      {children ?? (page ? `Show on page ${page}` : "Show in the document")}
     </button>
   );
 }

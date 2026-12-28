@@ -8,6 +8,49 @@ services:
     networks:
       - web-net
 
+  # Clauses and deadlines, for the timeline and the search.
+  postgres:
+    image: postgres:18-alpine
+    container_name: rag-docs-postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=fineprint
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-fineprint}
+      - POSTGRES_DB=fineprint
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U fineprint -d fineprint -h 127.0.0.1
+      interval: 3s
+      retries: 20
+    networks:
+      - web-net
+
+  # Hands long reviews to the worker, and their results back to the backend.
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    container_name: rag-docs-rabbitmq
+    # Its data is stored under this name, so it must stay the same.
+    hostname: rabbitmq
+    restart: always
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: rabbitmq-diagnostics -q check_port_connectivity
+      interval: 5s
+      timeout: 10s
+      retries: 20
+    networks:
+      - web-net
+
+  # The progress of reviews that are running. Nothing in it is needed afterwards.
+  redis:
+    image: redis:8-alpine
+    container_name: rag-docs-redis
+    restart: always
+    networks:
+      - web-net
+
   rag-docs-backend:
     build:
       # Context is the service directory: the Dockerfile copies package*.json
@@ -27,9 +70,22 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-7}
       - COOKIE_EXPIRES_IN=${COOKIE_EXPIRES_IN:-7}
+      - GUEST_HOURS=${GUEST_HOURS:-24}
       - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - REDIS_URL=redis://redis:6379
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
+      # The WhatsApp bot is off until .env sets all four.
+      - WHATSAPP_TOKEN
+      - WHATSAPP_PHONE_NUMBER_ID
+      - WHATSAPP_APP_SECRET
+      - WHATSAPP_VERIFY_TOKEN
     depends_on:
-      - mongo
+      mongo:
+        condition: service_started
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
     networks:
       - web-net
 
@@ -46,7 +102,7 @@ services:
     environment:
       - PORT=3000
     ports:
-      - "3000:3000"
+      - "${WEB_PORT:-3000}:3000"
     depends_on:
       - rag-docs-backend
     networks:
@@ -59,13 +115,54 @@ services:
     image: rag-docs-genai:latest
     container_name: rag-docs-genai
     restart: always
-    environment:
-      - PORT=8000
-      - API_TOKEN=${FASTAPI_KEY}
-      - PINECONE_API_KEY=${PINECONE_API_KEY}
-      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
-      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.1-flash-lite}
-      - RETRIEVAL_MODE=${RETRIEVAL_MODE:-hybrid}
+    environment: &genai-environment
+      PORT: 8000
+      API_TOKEN: ${FASTAPI_KEY}
+      DATABASE_URL: postgresql://fineprint:${POSTGRES_PASSWORD:-fineprint}@postgres:5432/fineprint
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+      PINECONE_API_KEY: ${PINECONE_API_KEY}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      # Passed on only when .env sets them. The defaults are in genai/app/settings.py.
+      OPENAI_API_KEY:
+      ANTHROPIC_API_KEY:
+      AI_ORDER:
+      AI_REQUESTS_AT_ONCE:
+      REVIEWS_AT_ONCE:
+      GEMINI_MODEL:
+      INPUT_PRICE_PER_MILLION:
+      OUTPUT_PRICE_PER_MILLION:
+      OPENAI_MODEL:
+      OPENAI_INPUT_PRICE_PER_MILLION:
+      OPENAI_OUTPUT_PRICE_PER_MILLION:
+      CLAUDE_MODEL:
+      CLAUDE_INPUT_PRICE_PER_MILLION:
+      CLAUDE_OUTPUT_PRICE_PER_MILLION:
+      RETRIEVAL_MODE:
+      GEMINI_SPEECH_MODEL:
+      GEMINI_SPEECH_VOICE:
+      GEMINI_SPEECH_PRICE_PER_MILLION:
+    depends_on: &genai-needs
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - web-net
+
+  # Reviews contracts in the background. For more at once: docker compose up --scale rag-docs-worker=3
+  rag-docs-worker:
+    image: rag-docs-genai:latest
+    command: python -m app.worker
+    restart: always
+    environment: *genai-environment
+    depends_on:
+      <<: *genai-needs
+      # Built from the same image, so that has to exist first.
+      rag-docs-genai:
+        condition: service_started
     networks:
       - web-net
 
@@ -74,4 +171,6 @@ networks:
     driver: bridge
 
 volumes:
+  postgres-data:
+  rabbitmq-data:
   mongo-data:

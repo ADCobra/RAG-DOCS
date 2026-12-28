@@ -1,0 +1,43 @@
+{
+ "contracts": 510,
+ "clauses": {
+  "Renewal Term": 163,
+  "Notice Period To Terminate Renewal": 101,
+  "Termination For Convenience": 183,
+  "Post-Termination Services": 182,
+  "Governing Law": 434,
+  "Anti-Assignment": 374,
+  "Change Of Control": 121,
+  "Non-Compete": 119,
+  "Exclusivity": 180,
+  "No-Solicit Of Customers": 34,
+  "No-Solicit Of Employees": 59,
+  "Non-Disparagement": 38,
+  "Rofr/Rofo/Rofn": 85,
+  "Most Favored Nation": 28,
+  "Minimum Commitment": 165,
+  "Volume Restriction": 82,
+  "Ip Ownership Assignment": 124,
+  "License Grant": 255,
+  "Irrevocable Or Perpetual License": 70,
+  "Audit Rights": 214,
+  "Uncapped Liability": 111,
+  "Cap On Liability": 275,
+  "Liquidated Damages": 61,
+  "Warranty Duration": 75,
+  "Insurance": 167,
+  "Covenant Not To Sue": 100
+ },
+ "notice_days": {
+  "5": 1,
+  "15": 1,
+  "30": 27,
+  "42": 1,
+  "60": 16,
+  "65": 1,
+  "90": 21,
+  "120": 4,
+  "180": 20,
+  "365": 6
+ }
+}

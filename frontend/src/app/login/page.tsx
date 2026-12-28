@@ -29,7 +29,7 @@ function Page() {
       footer={
         <>
           New here?{" "}
-          <Link href="/register" className="text-primary underline">
+          <Link href="/register" className="font-semibold text-link underline underline-offset-4">
             Create an account
           </Link>
         </>

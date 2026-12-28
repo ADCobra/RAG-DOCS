@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Check these terms</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Check these terms</h1>
+      <select id="language" aria-label="Language of the explanations">
+        <option value="en">English</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </header>
+    <main id="main" aria-live="polite">
+      <p>Open a website's terms or privacy policy, then check it here before you agree.</p>
+      <button id="check" type="button">Check this page</button>
+      <p class="quiet">The page's text is sent to your Fineprint server and its AI. It is not stored.</p>
+    </main>
+    <details>
+      <summary>Server address</summary>
+      <form id="settings">
+        <input id="server" type="url" required aria-label="Server address" />
+        <button type="submit">Save</button>
+      </form>
+      <p id="saved" role="status"></p>
+    </details>
+  </body>
+</html>

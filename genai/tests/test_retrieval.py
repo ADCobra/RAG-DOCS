@@ -10,8 +10,8 @@ PASSAGES = [
 
 
 @pytest.fixture(autouse=True)
-def passages(monkeypatch):
-    monkeypatch.setattr(store, "search", lambda chat_id, question, limit: PASSAGES[:limit])
+def passages(monkeypatch, database):
+    monkeypatch.setattr(store, "search", lambda value, question, limit, field: PASSAGES[:limit])
 
 
 def test_hybrid_promotes_an_exact_keyword_match():

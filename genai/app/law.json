@@ -1,0 +1,332 @@
+{
+  "checked_on": "2026-12-28",
+  "sections": {
+    "contract-27": {
+      "act": "Indian Contract Act, 1872",
+      "section": "27",
+      "title": "Agreement in restraint of trade, void",
+      "text": "Every agreement by which any one is restrained from exercising a lawful profession, trade or business of any kind, is to that extent void.\nException 1.Saving of agreement not to carry on business of which good-will is sold.One who sells the good-will of a business may agree with the buyer to refrain from carrying on a similar business, within specified local limits, so long as the buyer, or any person deriving title to the good-will from him, carries on a like business therein, provided that such limits appear to the Court reasonable, regard being had to the nature of the business.",
+      "note": "Courts treat a ban on competing after the contract ends as void, even a short or local one (Superintendence Company v. Krishan Murgai, 1980; Percept D'Mark v. Zaheer Khan, 2006). A ban while the contract runs is normally allowed, and so is a bond that asks for a sum when an employee leaves early (Vijaya Bank v. Prashant Narnaware, 2025). Duties of secrecy are a different matter and stay valid.",
+      "kinds": [
+        "services",
+        "employment",
+        "nda",
+        "freelance"
+      ],
+      "url": "https://indiacode.gov.in/items/a49a0fd9-4c6e-4f6d-b655-62ad12e3f2a9"
+    },
+    "contract-28": {
+      "act": "Indian Contract Act, 1872",
+      "section": "28",
+      "title": "Agreements in restraint of legal proceeding void",
+      "text": "Every agreement,—\n(a) by which any party thereto is restricted absolutely from enforcing his rights under or in respect of any contract, by the usual legal proceedings in the ordinary tribunals, or which limits the time within which he may thus enforce his rights; or\n(b) which extinguishes the rights of any party thereto, or discharges any party thereto, from any liability, under or in respect of any contract on the expiry of a specified period so as to restrict any party from enforcing his rights, is void to the extent.\nException 1.—Saving of contract to refer to arbitration dispute that may arise.—This section shall not render illegal a contract, by which two or more persons agree that any dispute which may arise between them in respect of any subject or class of subjects shall be referred to arbitration, and that only the amount awarded in such arbitration shall be recoverable in respect of the dispute so referred.",
+      "note": "A clause may choose one of several courts that could hear the case, and may send disputes to arbitration. It may not shut a party out of every court, or set a shorter time to claim than the law gives.",
+      "kinds": [
+        "services",
+        "rental",
+        "employment",
+        "nda",
+        "freelance",
+        "terms"
+      ],
+      "url": "https://indiacode.gov.in/items/b15e7389-7b4e-409d-ab4d-9804ad1449b2"
+    },
+    "contract-74": {
+      "act": "Indian Contract Act, 1872",
+      "section": "74",
+      "title": "Compensation for breach of contract where penalty stipulated for",
+      "text": "When a contract has been broken, if a sum is named in the contract as the amount to be paid in case of such breach, or if the contract contains any other stipulation by way of penalty, the party complaining of the breach is entitled, whether or not actual damage or loss is proved to have been caused thereby, to receive from the party who has broken the contract reasonable compensation not exceeding the amount so named or, as the case may be, the penalty stipulated for.\nExplanation. — A stipulation for increased interest from the date of default may be a stipulation by way of penalty.",
+      "note": "The sum in the contract is the most that a court will award, not what it must award. Courts also apply this to deposits that are kept as a penalty (Kailash Nath Associates v. Delhi Development Authority, 2015).",
+      "kinds": [
+        "services",
+        "rental",
+        "employment",
+        "nda",
+        "freelance",
+        "terms"
+      ],
+      "url": "https://indiacode.gov.in/items/457aacbc-644b-4202-a3cb-1bc539e60bdd"
+    },
+    "property-106": {
+      "act": "Transfer of Property Act, 1882",
+      "section": "106",
+      "title": "Duration of certain leases in absence of written contract or local usage",
+      "text": "(1) In the absence of a contract or local law or usage to the contrary, a lease of immovable property for agricultural or manufacturing purposes shall be deemed to be a lease from year to year, terminable, on the part of either lessor or lessee, by six months' notice; and a lease of immovable property for any other purpose shall be deemed to be a lease from month to month, terminable, on the part of either lessor or lessee, by fifteen days' notice.",
+      "note": "This is only what applies when the contract says nothing about notice. A contract may agree on another period.",
+      "kinds": [
+        "rental"
+      ],
+      "url": "https://indiacode.gov.in/items/5c04ab0a-4740-4499-8347-90a8adc99e5e"
+    },
+    "property-107": {
+      "act": "Transfer of Property Act, 1882",
+      "section": "107",
+      "title": "Leases how made",
+      "text": "A lease of immoveable property from year to year, or for any term exceeding one year, or reserving a yearly rent, can be made only by a registered instrument.\nAll other leases of immoveable property may be made either by a registered instrument or by oral agreement accompanied by delivery of possession.",
+      "note": "This is why many home rentals run for 11 months. A licence to occupy is not a lease, and some states, such as Maharashtra, want those registered too.",
+      "kinds": [
+        "rental"
+      ],
+      "url": "https://indiacode.gov.in/items/e80002e9-7ca1-4c2f-8a46-d52409a735a7"
+    },
+    "property-108": {
+      "act": "Transfer of Property Act, 1882",
+      "section": "108",
+      "title": "Rights and liabilities of lessor and lessee",
+      "text": "In the absence of a contract or local usage to the contrary, the lessor and the lessee of immoveable property, as against one another, respectively, possess the rights and are subject to the liabilities mentioned in the rules next following, or such of them as are applicable to the property leased: —\n…\n(c) the lessor shall be deemed to contract with the lessee that, if the latter pays the rent reserved by the lease and performs the contracts binding on the lessee, he may hold the property during the time limited by the lease without interruption.\n…\n(f) if the lessor neglects to make, within a reasonable time after notice, any repairs which he is bound to make to the property, the lessee may make the same himself, and deduct the expense of such repairs with interest from the rent, or otherwise recover it from the lessor:\n…\n(j) the lessee may transfer absolutely or by way of mortgage or sub-lease the whole or any part of his interest in the property, and any transferee of such interest or part may again transfer it. The lessee shall not, by reason only of such transfer, cease to be subject to any of the liabilities attaching to the lease:\n…\n(m) the lessee is bound to keep, and on the termination of the lease to restore, the property in as good condition as it was in at the time when he was put in possession, subject only to the changes caused by reasonable wear and tear or irresistible force, and to allow the lessor and his agents, at all reasonable times during the term, to enter upon the property and inspect the condition thereof and give or leave notice of any defect in such condition; and, when such defect has been caused by any act or default on the part of the lessee, his servants or agents, he is bound to make it good within three months after such notice has been given or left:",
+      "note": "These rules only fill the gaps. A contract may agree on something else, for example no subletting. State rent laws can give tenants more, and those can't always be signed away.",
+      "kinds": [
+        "rental"
+      ],
+      "url": "https://indiacode.gov.in/items/3cd3ad04-24c9-49b8-86a3-22c8d72d2334"
+    },
+    "registration-17": {
+      "act": "Registration Act, 1908",
+      "section": "17",
+      "title": "Documents of which registration is compulsory",
+      "text": "(1) The following documents shall be registered\n…\n(d) leases of immovable property from year to year, or for any term exceeding one year, or reserving a yearly rent;",
+      "note": "Many states ask for more than this, so check the rule where the home is.",
+      "kinds": [
+        "rental"
+      ],
+      "url": "https://indiacode.gov.in/items/f77f0426-ad1a-49ac-bec4-25eb07529625"
+    },
+    "registration-49": {
+      "act": "Registration Act, 1908",
+      "section": "49",
+      "title": "Effect of non-registration of documents required to be registered",
+      "text": "No document required by section 17 or by any provision of the Transfer of Property Act, 1882 (4 of 1882), to be registered shall —\n(a) affect any immovable property comprised therein, or\n(b) confer any power to adopt, or\n(c) be received as evidence of any transaction affecting such property or conferring such power, unless it has been registered:",
+      "note": "",
+      "kinds": [
+        "rental"
+      ],
+      "url": "https://indiacode.gov.in/items/59526871-c03b-40a9-a35d-e0adff5b1bfc"
+    },
+    "wages-17": {
+      "act": "Code on Wages, 2019",
+      "section": "17",
+      "title": "Time limit for payment of wages",
+      "text": "(1) The employer shall pay or cause to be paid wages to the employees, engaged on —\n(i) daily basis, at the end of the shift;\n(ii) weekly basis, on the last working day of the week, that is to say, before the weekly holiday;\n(iii) fortnightly basis, before the end of the second day after the end of the fortnight;\n(iv) monthly basis, before the expiry of the seventh day of the succeeding month.\n(2) Where an employee has been —\n(i) removed or dismissed from service; or\n(ii) retrenched or has resigned from service, or became unemployed due to closure of the establishment,\nthe wages payable to him shall be paid within two working days of his removal, dismissal, retrenchment or, as the case may be, his resignation.",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/b9485c36-2ab6-4c6f-9de0-37455777b6f0"
+    },
+    "wages-18": {
+      "act": "Code on Wages, 2019",
+      "section": "18",
+      "title": "Deductions which may be made from wages",
+      "text": "(1) Notwithstanding anything contained in any other law for the time being in force, there shall be no deductions from the wages of the employee, except those as are authorised under this Code.\nExplanation. — For the purposes of this sub-section, —\n(a) any payment made by an employee to the employer or his agent shall be deemed to be a deduction from his wages;\n…\n(2) Deductions from the wages of an employee shall be made in accordance with the provisions of this Code, and may be made only for the following purposes, namely: —\n(a) fines imposed on him;\n(b) deductions for his absence from duty;\n(c) deductions for damage to or loss of goods expressly entrusted to the employee for custody; or for loss of money for which he is required to account, where such damage or loss is directly attributable to his neglect or default;\n…\n(3) Notwithstanding anything contained in this Code and subject to the provisions of any other law for the time being in force, the total amount of deductions which may be made under sub-section (2) in any wage period from the wages of an employee shall not exceed fifty per cent. of such wages.",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules. The full section lists more purposes, such as tax, provident fund, loans and advances.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/e280b996-d22b-492e-8adb-a2da1b83f9e4"
+    },
+    "wages-60": {
+      "act": "Code on Wages, 2019",
+      "section": "60",
+      "title": "Contracting out",
+      "text": "Any contract or agreement whereby an employee relinquishes the right to any amount or the right to bonus due to him under this Code shall be null and void in so far as it purports to remove or reduce the liability of any person to pay such amount under this Code.",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/7a93dd74-c0ba-42cb-b753-ba4d340edf8a"
+    },
+    "social-53": {
+      "act": "Code on Social Security, 2020",
+      "section": "53",
+      "title": "Payment of gratuity",
+      "text": "(1) Gratuity shall be payable to an employee on the termination of his employment after he has rendered continuous service for not less than five years, —\n(a) on his superannuation; or\n(b) on his retirement or resignation; or\n(c) on his death or disablement due to accident or disease; or\n(d) on termination of his contract period under fixed term employment; or\n(e) on happening of any such event as may be notified by the Central Government:\n…\n(2) For every completed year of service or part thereof in excess of six months, the employer shall pay gratuity to an employee at the rate of fifteen days' wages or such number of days as may be notified by the Central Government, based on the rate of wages last drawn by the employee concerned:",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules. People on a fixed-term contract don't need the five years.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/b855c1d7-e599-4d97-9eda-f34e1b2f07ec"
+    },
+    "social-60": {
+      "act": "Code on Social Security, 2020",
+      "section": "60",
+      "title": "Right to payment of maternity benefit",
+      "text": "(1) Subject to the other provisions of this Code, every woman shall be entitled to, and her employer shall be liable for, the payment of maternity benefit at the rate of the average daily wage for the period of her actual absence, that is to say, the period immediately preceding the day of her delivery, and any period immediately following that day.\n…\n(3) The maximum period for which any woman shall be entitled to maternity benefit shall be twentysix weeks of which not more than eight weeks shall precede the expected date of her delivery:\nProvided that the maximum period entitled to maternity benefit by a woman having two or more surviving children shall be twelve weeks of which not more than six weeks shall precede the date of her expected delivery:",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/5441f598-3a33-40a8-939e-0a9e09c485d3"
+    },
+    "safety-25": {
+      "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+      "section": "25",
+      "title": "Daily and weekly working hours, leave, etc",
+      "text": "(1) No worker shall be required or allowed to work, in any establishment or class of establishment for more than —\n(a) eight hours in a day; and",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules. It protects a “worker”, which leaves out managers and better-paid supervisors.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/df7d824f-1e84-4dfd-93cc-23120b36043d"
+    },
+    "safety-32": {
+      "act": "Occupational Safety, Health and Working Conditions Code, 2020",
+      "section": "32",
+      "title": "Annual leave with wages, etc",
+      "text": "(1) Every worker employed in an establishment shall be entitled for leave in a calendar year with wages subject to the following conditions, namely: —\n(i) that he has worked one hundred and eighty days or more in such calendar year;\n(ii) that he shall be entitled for one-day leave for every twenty days of his work, in the case of adolescent worker for fifteen days of his work, and in case of worker employed below ground mine, at the rate of one day for every fifteen days of his work, in such calendar year;",
+      "note": "It came into force on 21 November 2025. States make their own detailed rules. It protects a “worker”, which leaves out managers and better-paid supervisors.",
+      "kinds": [
+        "employment"
+      ],
+      "url": "https://indiacode.gov.in/items/3853a8f1-bff4-4ad9-b61a-6fb10920ba10"
+    },
+    "arbitration-12": {
+      "act": "Arbitration and Conciliation Act, 1996",
+      "section": "12",
+      "title": "Grounds for challenge",
+      "text": "(5) Notwithstanding any prior agreement to the contrary, any person whose relationship, with the parties or counsel or the subject-matter of the dispute, falls under any of the categories specified in the Seventh Schedule shall be ineligible to be appointed as an arbitrator:\nProvided that parties may, subsequent to disputes having arisen between them, waive the applicability of this sub-section by an express agreement in writing.",
+      "note": "The Seventh Schedule covers people who work for, advise or are closely tied to one side. The Supreme Court has also ruled against clauses that let one side alone choose the only arbitrator (Perkins Eastman Architects v. HSCC, 2019; Central Organisation for Railway Electrification v. ECI SPIC SMO MCML, 2024).",
+      "kinds": [
+        "services",
+        "rental",
+        "employment",
+        "nda",
+        "freelance",
+        "terms"
+      ],
+      "url": "https://indiacode.gov.in/items/22c2e393-5de6-47aa-8365-63c4d602b71f"
+    },
+    "copyright-17": {
+      "act": "Copyright Act, 1957",
+      "section": "17",
+      "title": "First owner of copyright",
+      "text": "Subject to the provisions of this Act, the author of a work shall be the first owner of the copyright therein:\n…\n(c) in the case of a work made in the course of the authors employment under a contract of service or apprenticeship, to which clause (a) or clause (b) does not apply, the employer shall, in the absence of any agreement to the contrary, be the first owner of the copyright therein;",
+      "note": "A freelancer is not an employee, so they own the work until they hand the rights over in writing.",
+      "kinds": [
+        "employment",
+        "freelance",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/f3d96155-df1b-4269-9c18-b9ab53cbbdc2"
+    },
+    "copyright-18": {
+      "act": "Copyright Act, 1957",
+      "section": "18",
+      "title": "Assignment of copyright",
+      "text": "(1) The owner of the copyright in an existing work or the prospective owner of the copyright in a future work may assign to any person the copyright either wholly or partially and either generally or subject to limitations and either for the whole term of the copyright or any part thereof:\nProvided that in the case of the assignment of copyright in any future work, the assignment shall take effect only when the work comes into existence.\nProvided further that no such assignment shall be applied to any medium or mode of exploitation of the work which did not exit or was not in commercial use at the time when the assignment was made, unless the assignment specifically referred to such medium or mode of exploitation of the work:",
+      "note": "",
+      "kinds": [
+        "freelance",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/1cc9bad0-c699-44b7-97c3-cd22f1e4bcc1"
+    },
+    "copyright-19": {
+      "act": "Copyright Act, 1957",
+      "section": "19",
+      "title": "Mode of assignment",
+      "text": "No assignment of the copyright in any work shall be valid unless it is in writing signed by the assignor or by his duly authorised agent.\n(2) The assignment of copyright in any work shall identify such work, and shall specify the rights assigned and the duration and territorial extent of such assignment.\n(3) The assignment of copyright in any work shall also specify the amount of royalty and any other consideration payable, to the author or his legal heirs during the currency of the assignment and the assignment shall be subject to revision, extension or termination on terms mutually agreed upon by the parties.\n(4) Where the assignee does not exercise the rights assigned to him under any of the other sub-sections of this section within period of one year from the date of assignment, the assignment in respect of such right shall be deemed to have lapsed after the expiry of the said period unless otherwise specified in the assignment.\n(5) If the period of assignment is not stated, it shall be deemed to be five years from the date of assignment.\n(6) If the territorial extent of assignment of the rights is not specified, it shall be presumed to extend within India.",
+      "note": "So a transfer that names no period ends after five years, and one that names no place covers India only.",
+      "kinds": [
+        "freelance",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/dd7283ba-4b1c-42ca-9703-6b060c21e106"
+    },
+    "consumer-2-46": {
+      "act": "Consumer Protection Act, 2019",
+      "section": "2(46)",
+      "title": "Definitions",
+      "text": "(46) “unfair contract” means a contract between a manufacturer or trader or service provider on one hand, and a consumer on the other, having such terms which cause significant change in the rights of such consumer, including the following, namely: —\n(i) requiring manifestly excessive security deposits to be given by a consumer for the performance of contractual obligations; or\n(ii) imposing any penalty on the consumer, for the breach of contract thereof which is wholly disproportionate to the loss occurred due to such breach to the other party to the contract; or\n(iii) refusing to accept early repayment of debts on payment of applicable penalty; or\n(iv) entitling a party to the contract to terminate such contract unilaterally, without reasonable cause; or\n(v) permitting or has the effect of permitting one party to assign the contract to the detriment of the other party who is a consumer, without his consent; or\n(vi) imposing on the consumer any unreasonable charge, obligation or condition which puts such consumer to disadvantage;",
+      "note": "It only protects consumers, who buy for themselves and not to resell or for a business.",
+      "kinds": [
+        "terms",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/a601b993-e93b-4355-b727-924747c0fe46"
+    },
+    "consumer-34": {
+      "act": "Consumer Protection Act, 2019",
+      "section": "34",
+      "title": "Jurisdiction of District Commission",
+      "text": "(2) A complaint shall be instituted in a District Commission within the local limits of whose jurisdiction, —\n(a) the opposite party or each of the opposite parties, where there are more than one, at the time of the institution of the complaint, ordinarily resides or carries on business or has a branch office or personally works for gain; or\n(b) any of the opposite parties, where there are more than one, at the time of the institution of the complaint, actually and voluntarily resides, or carries on business or has a branch office, or personally works for gain, provided that in such case the permission of the District Commission is given; or\n(c) the cause of action, wholly or in part, arises; or\n(d) the complainant resides or personally works for gain.",
+      "note": "So a consumer can complain where they live, whatever court the terms name.",
+      "kinds": [
+        "terms"
+      ],
+      "url": "https://indiacode.gov.in/items/c4a8f150-07c4-4c24-990e-214f83c1c68c"
+    },
+    "consumer-49": {
+      "act": "Consumer Protection Act, 2019",
+      "section": "49",
+      "title": "Procedure applicable to State Commission",
+      "text": "(2) Without prejudice to the provisions of sub-section (1), the State Commission may also declare any terms of contract, which is unfair to any consumer, to be null and void.",
+      "note": "",
+      "kinds": [
+        "terms",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/d90696bb-3fb7-4afa-a526-a3b65b72dc3d"
+    },
+    "small-15": {
+      "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+      "section": "15",
+      "title": "Liability of buyer to make payment",
+      "text": "Where any supplier supplies any goods or renders any services to any buyer, the buyer shall make payment therefor on or before the date agreed upon between him and the supplier in writing or, where there is no agreement in this behalf, before the appointed day:\nProvided that in no case the period agreed upon between the supplier and the buyer in writing shall exceed forty-five days from the day of acceptance or the day of deemed acceptance.",
+      "note": "It protects suppliers that are registered as a micro or small enterprise, which freelancers can be.",
+      "kinds": [
+        "freelance",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/8262cc6e-b6eb-458a-bd51-8bb2d2fa2789"
+    },
+    "small-16": {
+      "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+      "section": "16",
+      "title": "Date from which and rate at which interest is payable",
+      "text": "Where any buyer fails to make payment of the amount to the supplier, as required under section 15, the buyer shall, notwithstanding anything contained in any agreement between the buyer and the supplier or in any law for the time being in force, be liable to pay compound interest with monthly rests to the supplier on that amount from the appointed day or, as the case may be, from the date immediately following the date agreed upon, at three times of the bank rate notified by the Reserve Bank.",
+      "note": "It protects suppliers that are registered as a micro or small enterprise, which freelancers can be.",
+      "kinds": [
+        "freelance",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/4c1531ca-bde5-4c27-b3c4-52bfedee2c88"
+    },
+    "data-6": {
+      "act": "Digital Personal Data Protection Act, 2023",
+      "section": "6",
+      "title": "Consent",
+      "text": "(1) The consent given by the Data Principal shall be free, specific, informed, unconditional and unambiguous with a clear affirmative action, and shall signify an agreement to the processing of her personal data for the specified purpose and be limited to such personal data as is necessary for such specified purpose.\n…\n(4) Where consent given by the Data Principal is the basis of processing of personal data, such Data Principal shall have the right to withdraw her consent at any time, with the ease of doing so being comparable to the ease with which such consent was given.",
+      "note": "This section only applies from May 2027, 18 months after the government's notification of November 2025.",
+      "kinds": [
+        "terms"
+      ],
+      "url": "https://indiacode.gov.in/items/873b8099-5c49-48cc-978e-27a6af264dcf",
+      "from": "2027-05"
+    },
+    "data-8": {
+      "act": "Digital Personal Data Protection Act, 2023",
+      "section": "8",
+      "title": "General obligations of Data Fiduciary",
+      "text": "(1) A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of a Data Principal to carry out the duties provided under this Act, be responsible for complying with the provisions of this Act and the rules made thereunder in respect of any processing undertaken by it or on its behalf by a Data Processor.\n…\n(5) A Data Fiduciary shall protect personal data in its possession or under its control, including in respect of any processing undertaken by it or on its behalf by a Data Processor, by taking reasonable security safeguards to prevent personal data breach.\n(6) In the event of a personal data breach, the Data Fiduciary shall give the Board and each affected Data Principal, intimation of such breach in such form and manner as may be prescribed.",
+      "note": "This section only applies from May 2027, 18 months after the government's notification of November 2025.",
+      "kinds": [
+        "terms",
+        "services"
+      ],
+      "url": "https://indiacode.gov.in/items/a375f206-ad0c-49f8-bc11-70035dc0f388",
+      "from": "2027-05"
+    },
+    "relief-14": {
+      "act": "Specific Relief Act, 1963",
+      "section": "14",
+      "title": "Contracts not specifically enforceable",
+      "text": "The following contracts cannot be specifically enforced, namely: —\n(a) where a party to the contract has obtained substituted performance of contract in accordance with the provisions of section 20;\n(b) a contract, the performance of which involves the performance of a continuous duty which the court cannot supervise;\n(c) a contract which is so dependent on the personal qualifications of the parties that the court cannot enforce specific performance of its material terms; and\n(d) a contract which is in its nature determinable.",
+      "note": "So nobody can be ordered to keep working. The other side can only ask for money.",
+      "kinds": [
+        "employment",
+        "freelance"
+      ],
+      "url": "https://indiacode.gov.in/items/c698465a-bf35-442b-bcef-f2eb957cb280"
+    }
+  }
+}

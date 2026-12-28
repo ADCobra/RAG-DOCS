@@ -1,13 +1,35 @@
 # Render Blueprint. In the Render dashboard: New > Blueprint > pick this repo.
 # Every var below with `sync: false` must be filled in by hand -- Render will
 # prompt for them. The backend will not boot until they are set.
+#
+# Reviews run inside the request here, because Render has no free background
+# workers. To move them to the background, set REDIS_URL and RABBITMQ_URL on both
+# services and add a third one of `type: worker` with the genai image and the
+# command `python -m app.worker`.
 services:
+  # The website. It passes /api on to the backend, so visitors only see this address.
+  - type: web
+    name: rag-docs-frontend
+    runtime: docker
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    plan: free
+    autoDeployTrigger: checksPass
+    healthCheckPath: /
+    envVars:
+      # Public URL of the backend below, without a slash at the end. Fixed when the
+      # image is built, so deploy again after changing it.
+      - key: BACKEND_URL
+        sync: false
+
   - type: web
     name: rag-docs-backend
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     plan: free
+    # Waits for the GitHub checks, so code that fails a test or lowers a score isn't deployed.
+    autoDeployTrigger: checksPass
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
@@ -16,7 +38,7 @@ services:
       # missing or unreachable, so a bad value shows up as a boot loop.
       - key: MONGO_URL
         sync: false
-      # Requests arrive through Vercel and then Render's own proxy.
+      # Requests arrive through the website's service and then Render's own proxy.
       - key: TRUST_PROXY_HOPS
         value: 2
       # Public URL of the genai service below, e.g. https://rag-docs-genai.onrender.com
@@ -30,7 +52,19 @@ services:
         value: 7
       - key: COOKIE_EXPIRES_IN
         value: 7
+      # Guests who stay away this long are erased, with their contracts.
+      - key: GUEST_HOURS
+        value: 24
       - key: GOOGLE_CLIENT_ID
+        sync: false
+      # Optional: the WhatsApp bot, step 7 in DEPLOYMENT.md. Leave all four empty to do without.
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
         sync: false
 
   - type: web
@@ -39,6 +73,7 @@ services:
     dockerfilePath: ./genai/Dockerfile
     dockerContext: ./genai
     plan: free
+    autoDeployTrigger: checksPass
     healthCheckPath: /health
     envVars:
       # Copied from the backend so the two always match.
@@ -51,10 +86,14 @@ services:
         sync: false
       - key: GOOGLE_API_KEY
         sync: false
-      # New Google API keys get 404 on the whole gemini-2.x line. Pin an
-      # available model here to change it without a code edit.
-      - key: GEMINI_MODEL
-        value: gemini-3.1-flash-lite
-      # dense, hybrid or rerank. Pick the best scorer from genai/eval.
-      - key: RETRIEVAL_MODE
-        value: hybrid
+      # PostgreSQL for the clauses and deadlines, such as a free database from Neon.
+      # Without it they are kept in a file that is lost at every restart.
+      - key: DATABASE_URL
+        sync: false
+      # Optional: takes over when Gemini fails. Leave empty to do without.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # The model and the search mode are not set here. Their defaults are in
+      # genai/app/settings.py, so that the accuracy check tests what is deployed.

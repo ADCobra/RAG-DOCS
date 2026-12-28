@@ -1,0 +1,22 @@
+name: Wake the server
+
+# Free hosting puts the server to sleep when nobody uses it, and a sleeping
+# server can't erase the contracts of guests who left. It does that as soon as it
+# wakes, so this wakes it once a day. Until the repository variable BACKEND_URL
+# is set, it does nothing.
+on:
+  schedule:
+    - cron: "40 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    if: vars.BACKEND_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 120 "$BACKEND_URL/health"
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}

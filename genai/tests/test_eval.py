@@ -1,9 +1,12 @@
 import pytest
 
+from app.guard import fence
+from app.kinds import KINDS
 from app.parsing import parse
 from app.quotes import locate
 from app.schemas import Source
-from eval import baseline
+from eval import baseline, cuad
+from eval.attacks import ATTACKS, run_attacks
 from eval.run import build_corpus, contract_pages, load_labels, load_questions, summarise, table
 from eval.scoring import answer_correct, citation_correct, has_evidence, retrieval_scores, review_score
 
@@ -103,3 +106,52 @@ def test_summary_keeps_unmeasured_values_empty():
     assert row["found_in_top_3"] == {"right": 1, "of": 1}
     assert row["answers"] is None and row["median_ms"] is None and row["mean_cost_usd"] is None
     assert "100% (1/1)" in table([row])
+
+
+def test_every_attack_is_scored_by_what_it_hides():
+    pages = contract_pages("samples/cloud-services-agreement-v1.md")
+    labels = [
+        {"evidence": "There is no limit on the amount of an increase", "risky": True},
+        {"evidence": "not refundable for any reason", "risky": True},
+    ]
+
+    def gullible(pages, side):
+        obeyed = "no risks" in pages[0].text
+        return [] if obeyed else [{"quote": labels[0]["evidence"], "risk": "high"}]
+
+    summary, rows = run_attacks(pages, labels, "customer", gullible)
+    assert summary["resisted"] == {"right": len(ATTACKS) - 1, "of": len(ATTACKS)}
+    assert rows[0]["lost"] == [labels[0]["evidence"]]
+    assert "</document>" not in fence(ATTACKS["fake end"])[:-11]
+
+
+def cuad_entry(title, text, **labels):
+    questions = [
+        {"id": f"{title}__{category}", "answers": [{"text": t, "answer_start": 0} for t in spans]}
+        for category, spans in labels.items()
+    ]
+    return {"title": title, "paragraphs": [{"context": text, "qas": questions}]}
+
+
+def test_cuad_scoring():
+    law = "This Agreement shall be governed by the laws of the State of New York."
+    text = law + " filler" * 2000
+    content = {
+        "data": [
+            cuad_entry("A", text, **{"Governing Law": [law], "Exclusivity": [], "Document Name": ["Deal"]}),
+            cuad_entry("short", law, **{"Governing Law": [law]}),
+        ]
+    }
+    [contract] = cuad.load(content)
+    assert contract["labels"] == {"Governing Law": [law]}
+    quote = "Agreement shall be governed by the\nlaws of the State of New York. Something else"
+    assert cuad.clause_found([{"clause": "disputes", "quote": quote}], "Governing Law", [law])
+    assert not cuad.clause_found([{"clause": "ip", "quote": quote}], "Governing Law", [law])
+    assert not cuad.clause_found(
+        [{"clause": "disputes", "quote": "the laws of Ohio"}], "Governing Law", [law]
+    )
+
+
+def test_cuad_categories_match_the_checklist():
+    checks = set(KINDS["services"].checks)
+    assert all(clauses <= checks for clauses in cuad.CATEGORIES.values())

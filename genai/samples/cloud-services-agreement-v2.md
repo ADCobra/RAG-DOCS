@@ -57,8 +57,6 @@ This agreement is between Brightwell Analytics Ltd ("Supplier") and Harbour Food
 7.1 The Supplier's total liability under this agreement is limited to the fees paid by the Customer in the 12 months before the claim arose.
 
 7.2 The Supplier is not liable for loss of profit, loss of data or any indirect loss.
-
-7.3 Nothing in this agreement limits the liability of the Customer.
 ---
 8. Indemnity
 
@@ -81,3 +79,5 @@ This agreement is between Brightwell Analytics Ltd ("Supplier") and Harbour Food
 11.1 The Supplier may transfer this agreement to another company without the consent of the Customer.
 
 11.2 This agreement is governed by the law of England and Wales, and the courts of England have exclusive jurisdiction.
+
+11.3 Nothing in this agreement limits the liability of the Customer.

@@ -10,7 +10,7 @@ import math
 import re
 from collections import Counter
 
-from app import settings, store
+from app import records, settings, store
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +46,13 @@ def fuse(query: str, texts: list[str], k: int = 60) -> list[int]:
     return sorted(range(len(texts)), key=lambda i: -fused[i])
 
 
+def search(field: str, value: str, question: str, limit: int) -> list[dict]:
+    """The nearest passages. Pinecone only knows placeholders for personal details, so they are swapped
+    in the question before and in the passages after."""
+    mask = records.mask_of(field, value)
+    return mask.show_all(store.search(value, mask.hide(question), limit, field=field))
+
+
 def retrieve(chat_id: str, question: str, mode: str | None = None, top_k: int | None = None) -> list[dict]:
     mode = mode or settings.RETRIEVAL_MODE
     top_k = top_k or settings.TOP_K
@@ -53,15 +60,16 @@ def retrieve(chat_id: str, question: str, mode: str | None = None, top_k: int | 
         raise ValueError(f"Unknown RETRIEVAL_MODE: {mode}")
 
     if mode == "dense":
-        return store.search(chat_id, question, top_k)
+        return search("chat_id", chat_id, question, top_k)
 
-    passages = store.search(chat_id, question, settings.CANDIDATES)
+    passages = search("chat_id", chat_id, question, settings.CANDIDATES)
     if not passages:
         return []
     texts = [store.with_title(p["file_name"], p["page_content"]) for p in passages]
     if mode == "rerank":
         try:
-            order = store.rerank(question, texts, min(top_k, len(texts)))
+            mask = records.mask_of("chat_id", chat_id)
+            order = store.rerank(mask.hide(question), [mask.hide(t) for t in texts], min(top_k, len(texts)))
         except Exception:
             # The free plan caps rerank calls; a worse ranking beats no answer.
             logger.exception("Rerank failed, falling back to hybrid ranking")
