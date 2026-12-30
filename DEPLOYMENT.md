@@ -34,7 +34,7 @@ The site also works without this step. The button then makes a live copy of the 
 ## 3. Render
 
 1. Choose **New > Blueprint** and pick the repository. `render.yaml` sets up the three services from their Dockerfiles.
-2. Fill in the values it asks for. `FASTAPI_URL` is the public address of `rag-docs-genai`, such as `https://rag-docs-genai.onrender.com`, and `BACKEND_URL` is the one of `rag-docs-backend`, without a slash at the end. If you don't know them yet, enter a placeholder and correct it afterwards. `BACKEND_URL` is fixed when the website is built, so deploy `rag-docs-frontend` again after changing it.
+2. Fill in the values it asks for. `FASTAPI_URL` is the public address of `rag-docs-genai`, such as `https://rag-docs-genai.onrender.com`, and `BACKEND_URL` is the one of `rag-docs-backend`, without a slash at the end. If you don't know them yet, enter a placeholder and correct it afterwards. `BACKEND_URL` is fixed when the website is built, so deploy `fineprint-contracts` again after changing it.
 
 `API_TOKEN` is copied from the backend's `FASTAPI_KEY` automatically.
 
@@ -51,7 +51,7 @@ The website shows the progress either way. If a WebSocket can't get through, the
 
 ## 4. The website somewhere else (optional)
 
-The website also runs on [Vercel](https://vercel.com). Pick the repository there, set **Root Directory** to `frontend` and `BACKEND_URL` to the backend's address, and leave out `rag-docs-frontend` on Render. Either way the site forwards `/api` to the backend, so visitors only ever connect to one address.
+The website also runs on [Vercel](https://vercel.com). Pick the repository there, set **Root Directory** to `frontend` and `BACKEND_URL` to the backend's address, and leave out `fineprint-contracts` on Render. Either way the site forwards `/api` to the backend, so visitors only ever connect to one address.
 
 ## 5. GitHub
 
@@ -66,7 +66,7 @@ All of this is under the repository's **Settings**.
 This uses the site the way a visitor would and stops at the first part that doesn't work. It makes about 20 AI requests:
 
 ```bash
-node smoke-test.mjs https://rag-docs-frontend.onrender.com
+node smoke-test.mjs https://fineprint-contracts.onrender.com
 ```
 
 Then open the site and choose **Try a sample contract**. Click **Show on page** under a finding, compare the two versions and ask a question.

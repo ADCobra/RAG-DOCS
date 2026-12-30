@@ -9,7 +9,7 @@
 services:
   # The website. It passes /api on to the backend, so visitors only see this address.
   - type: web
-    name: rag-docs-frontend
+    name: fineprint-contracts
     runtime: docker
     dockerfilePath: ./frontend/Dockerfile
     dockerContext: ./frontend
