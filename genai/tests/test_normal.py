@@ -91,3 +91,12 @@ def test_our_own_model_finds_plain_clauses():
     assert np.allclose(scores[0], model.scores([LAW])[0], atol=1e-6)
     assert np.array_equal(model.scores(["zzz"])[0], model.start)
     assert model.scores([]).shape == (0, len(NAMES))
+
+
+def test_a_clause_that_the_model_finds_is_not_missing(monkeypatch):
+    missing = [{"label": label, "why": None} for label in ("Law and disputes", "Cap on what you owe", "Payment")]
+    compared = compare(monkeypatch, LAW)
+    left = normal.really_missing(missing, compared)
+    assert [entry["label"] for entry in left] == ["Cap on what you owe", "Payment"]
+    assert normal.really_missing(missing, None) == missing
+    assert set(normal.COVERS) <= set(NAMES)

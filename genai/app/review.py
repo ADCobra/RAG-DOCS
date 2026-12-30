@@ -11,7 +11,7 @@ from app.kinds import CHECKLIST, KINDS, LANGUAGES, Clause, KindName, Language, R
 from app.linked import find_links
 from app.llm import Saved, Usage, ask_all
 from app.parsing import Page, UnreadableDocument
-from app.quotes import locate
+from app.quotes import locate_all
 
 logger = logging.getLogger(__name__)
 
@@ -120,15 +120,21 @@ def review(
         DraftReview, parts, usage, lambda reply: progress.finished(len(reply.findings)), saved
     ):
         for finding in draft.findings:
-            found = locate(finding.quote, pages)
-            if not found:
+            # The AI saw something about this, so it can't be called missing, even if the quote is wrong.
+            mentioned.add(finding.clause)
+            places = locate_all(finding.quote, pages)
+            if not places:
                 rejected += 1
                 logger.warning("Dropped a finding whose quote is not in the document: %r", finding.quote)
                 continue
-            mentioned.add(finding.clause)
-            page, exact = found
+            first, *others = [{"page": page, "quote": exact} for page, exact in places]
             findings.append(
-                {**finding.model_dump(), "label": CHECKLIST[finding.clause][0], "page": page, "quote": exact}
+                {
+                    **finding.model_dump(),
+                    "label": CHECKLIST[finding.clause][0],
+                    **first,
+                    **({"also": others} if others else {}),
+                }
             )
     if read_together:
         try:

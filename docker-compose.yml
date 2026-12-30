@@ -86,6 +86,9 @@ services:
         condition: service_started
       rabbitmq:
         condition: service_healthy
+      # Every upload goes through it, so nothing works before it is ready.
+      rag-docs-genai:
+        condition: service_healthy
     networks:
       - web-net
 
@@ -142,6 +145,11 @@ services:
       GEMINI_SPEECH_MODEL:
       GEMINI_SPEECH_VOICE:
       GEMINI_SPEECH_PRICE_PER_MILLION:
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as web; web.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 10s
+      retries: 40
     depends_on: &genai-needs
       postgres:
         condition: service_healthy

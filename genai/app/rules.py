@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from app.guard import SAFETY, fence
 from app.kinds import KINDS, LANGUAGES, KindName, Language, Side
 from app.llm import Saved, Usage, ask_all
-from app.normal import normal
+from app.normal import normal, really_missing
 from app.parsing import Page
 from app.quotes import locate
 from app.review import Progress, batches, check_length, review
@@ -109,6 +109,7 @@ def full_review(
     result["hidden"] = usage.mask.counts()
     try:
         result["normal"] = normal(pages, kind, result["findings"])
+        result["missing"] = really_missing(result["missing"], result["normal"])
     except Exception:
         # An extra that runs on this server. The review doesn't depend on it.
         logger.exception("Could not compare the contract with real ones")

@@ -14,7 +14,7 @@ function Finding({
   children?: React.ReactNode;
 }) {
   const places = placesOf(f);
-  const linked = places.length > 1;
+  const linked = f.clause === "linked";
   return (
     <li className="space-y-3 rounded-lg border-2 bg-paper p-4 sm:p-5">
       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
@@ -30,10 +30,10 @@ function Finding({
           <strong>Ask for:</strong> {f.suggestion}
         </p>
       )}
-      {linked ? (
+      {places.length > 1 ? (
         <ol>
           {places.map((place) => (
-            // The lines tie the clauses together, from the first to the last.
+            // The lines tie the quotes together, from the first to the last.
             <li
               key={place.quote}
               className="relative border-foreground pb-4 pl-6 before:absolute before:top-3 before:left-0 before:w-4 before:border-t-2 before:border-inherit after:absolute after:top-3 after:-bottom-3 after:left-0 after:border-l-2 after:border-inherit last:pb-0 last:after:hidden"

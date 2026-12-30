@@ -10,7 +10,7 @@ CHECKLIST = {
     "payment": ("Payment", "when payment is due, late fees, refunds, minimum spend"),
     "price_changes": ("Price changes", "whether and how prices, rent or pay can change"),
     "liability": ("Liability", "what each side can owe, and what is excluded"),
-    "liability_cap": ("Liability cap", "the most that my side can be made to pay"),
+    "liability_cap": ("Cap on what you owe", "the most that my side can be made to pay"),
     "indemnity": ("Indemnity", "who covers claims made by third parties"),
     "ip": ("Intellectual property", "who owns the work, the data and anything built from them"),
     "confidentiality": ("Confidentiality", "what must be kept secret and for how long"),

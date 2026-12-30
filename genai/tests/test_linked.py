@@ -134,3 +134,5 @@ def test_scoring():
     # A finding about two clauses doesn't count as having found one of them.
     alone = {"evidence": risky["evidence"][0], "risky": True}
     assert not review_score(found(risky), alone)
+    # One on a single point does, even when it has two quotes to show.
+    assert review_score([{**finding, "clause": "renewal"} for finding in found(risky)], alone)

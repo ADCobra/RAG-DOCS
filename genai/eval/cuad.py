@@ -18,6 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from app.parsing import Page
+from eval.scoring import quotes_of
 
 URL = "https://github.com/TheAtticusProject/cuad/raw/main/data.zip"
 ARCHIVE = Path(__file__).parent / "data" / "cuad" / "data.zip"
@@ -91,7 +92,7 @@ def shares_text(a: str, b: str, shortest: int = 30) -> bool:
 def clause_found(findings: list[dict], category: str, spans: list[str]) -> bool:
     """The review quoted the labelled text, under a matching heading."""
     return any(
-        finding["clause"] in CATEGORIES[category] and shares_text(finding["quote"], span)
+        finding["clause"] in CATEGORIES[category] and any(shares_text(quote, span) for quote in quotes_of(finding))
         for finding in findings
         for span in spans
     )

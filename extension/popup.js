@@ -92,7 +92,7 @@ const show = ({ findings, warnings }) => {
           "li",
           {},
           element("span", { className: `risk ${f.risk}` }, RISKS[f.risk]),
-          element("span", { className: "label" }, f.also?.length ? `${f.also.length + 1} clauses, read together` : f.label),
+          element("span", { className: "label" }, f.clause === "linked" ? `${f.also.length + 1} clauses, read together` : f.label),
           element("h2", {}, f.title),
           element("p", {}, f.why),
           places(f),

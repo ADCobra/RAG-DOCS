@@ -12,7 +12,7 @@ from functools import cache
 from pathlib import Path
 
 from app.clause_model import clause_model
-from app.kinds import KindName
+from app.kinds import CHECKLIST, Clause, KindName
 from app.parsing import Page
 from app.passages import split_passages
 from app.quotes import compact
@@ -21,6 +21,22 @@ NORMS = Path(__file__).parent / "norms.json"
 KINDS_COMPARED = ("services", "freelance")
 NOTICE = "Notice Period To Terminate Renewal"
 LONGEST_QUOTE = 400
+# Entries of our checklist that are surely there when the model finds one of these. A cap on liability
+# or a right to end the contract may be for the other side only, so those two don't count as yours.
+COVERS: dict[str, Clause] = {
+    "Renewal Term": "renewal",
+    NOTICE: "renewal",
+    "Termination For Convenience": "termination",
+    "Governing Law": "disputes",
+    "Anti-Assignment": "assignment",
+    "Cap On Liability": "liability",
+    "Uncapped Liability": "liability",
+    "Non-Compete": "restrictions",
+    "Exclusivity": "restrictions",
+    "No-Solicit Of Customers": "restrictions",
+    "No-Solicit Of Employees": "restrictions",
+    "Ip Ownership Assignment": "ip",
+}
 
 _DAYS = {"day": 1, "week": 7, "month": 30, "year": 365}
 _LENGTH = re.compile(
@@ -104,3 +120,10 @@ def normal(pages: list[Page], kind: KindName, findings: list[dict]) -> dict | No
         clauses.append(entry)
     clauses.sort(key=lambda entry: entry["count"])
     return {"contracts": known["contracts"], "clauses": clauses, "notice": notice}
+
+
+def really_missing(missing: list[dict], compared: dict | None) -> list[dict]:
+    """What the review found no clause for, without those that our own model did find."""
+    found = {entry["name"] for entry in compared["clauses"] if entry["found"]} if compared else set()
+    present = {CHECKLIST[clause][0] for name, clause in COVERS.items() if name in found}
+    return [entry for entry in missing if entry["label"] not in present]

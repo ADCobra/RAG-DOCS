@@ -58,7 +58,7 @@ export interface findingT extends placeT {
   why: string;
   suggestion: string;
   wording: string;
-  /** The other clauses, when the risk only shows by reading several together. */
+  /** The other quotes, when the risk only shows by reading several clauses together or has two sentences to show. */
   also?: placeT[];
 }
 
