@@ -47,7 +47,9 @@ class TestReview:
         ]
         assert result["rejected"] == 1
         missing = {entry["label"]: entry["why"] for entry in result["missing"]}
-        assert missing["Early exit"] and missing["Liability"] is None and "Renewal" not in missing
+        assert missing["Early exit"] and missing["Restrictions"] is None and "Renewal" not in missing
+        # The AI said nothing about these, but the contract does.
+        assert not {"Liability", "Data protection", "Law and disputes"} & missing.keys()
         # The ones that matter most come first.
         assert [bool(entry["why"]) for entry in result["missing"]] == sorted(
             (bool(entry["why"]) for entry in result["missing"]), reverse=True

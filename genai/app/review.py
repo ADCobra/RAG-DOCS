@@ -1,13 +1,14 @@
 """Review one contract against the checklist for its kind."""
 
 import logging
+import re
 from collections.abc import Callable
 from threading import Lock
 
 from pydantic import BaseModel, Field
 
 from app.guard import SAFETY, fence
-from app.kinds import CHECKLIST, KINDS, LANGUAGES, Clause, KindName, Language, Risk, Side
+from app.kinds import CHECKLIST, KINDS, LANGUAGES, SIGNS, Clause, KindName, Language, Risk, Side
 from app.linked import find_links
 from app.llm import Saved, Usage, ask_all
 from app.parsing import Page, UnreadableDocument
@@ -94,6 +95,12 @@ def check_length(pages: list[Page]) -> None:
         raise UnreadableDocument("is too long to review (the limit is about 150 pages)")
 
 
+def _speaks_of(clause: Clause, pages: list[Page]) -> bool:
+    """Whether the contract uses the words of a clause, even though the AI reported nothing about it."""
+    sign = SIGNS.get(clause)
+    return bool(sign) and any(re.search(sign, page.text, re.IGNORECASE) for page in pages)
+
+
 def review(
     pages: list[Page],
     side: Side,
@@ -151,7 +158,7 @@ def review(
     missing = [
         {"label": CHECKLIST[key][0], "why": chosen.expected.get(key)}
         for key in chosen.checks
-        if key not in mentioned
+        if key not in mentioned and not _speaks_of(key, pages)
     ]
     missing.sort(key=lambda entry: entry["why"] is None)
     return {
