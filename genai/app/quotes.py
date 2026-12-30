@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import unicodedata
 from array import array
 from functools import lru_cache
@@ -11,6 +12,8 @@ if TYPE_CHECKING:
     from app.parsing import Page
 
 MIN_LENGTH = 12
+# Where an AI joins two passages into one quote: at "..." or between sentences.
+_JOINT = re.compile(r"\s*(?:\[?(?:\.{3}|\u2026)\]?)\s*|(?<=[.;!?\u0964])\s+")
 _SAME = str.maketrans(
     {"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-"}
 )
@@ -50,3 +53,16 @@ def locate(quote: str, pages: list[Page]) -> tuple[int | None, str] | None:
         if start >= 0:
             return page.number, page.text[origins[start] : origins[start + len(wanted) - 1] + 1]
     return None
+
+
+def locate_all(quote: str, pages: list[Page]) -> list[tuple[int | None, str]]:
+    """Every place that a quote was taken from. Empty when any part of it isn't in the document.
+
+    An AI often joins sentences from different clauses into one quote. Each of them must be real.
+    """
+    if whole := locate(quote, pages):
+        return [whole]
+    # A sentence may have been cut short and closed with a full stop of the AI's own.
+    parts = [part for part in _JOINT.split(quote.strip()) if part]
+    places = [locate(part, pages) or locate(part.rstrip(" \"'\u201c\u201d.;\u0964"), pages) for part in parts]
+    return list(dict.fromkeys(places)) if places and all(places) else []

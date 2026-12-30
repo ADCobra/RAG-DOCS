@@ -47,11 +47,30 @@ class TestReview:
         ]
         assert result["rejected"] == 1
         missing = {entry["label"]: entry["why"] for entry in result["missing"]}
-        assert missing["Early exit"] and missing["Liability"] is None and "Renewal" not in missing
+        assert missing["Early exit"] and missing["Restrictions"] is None and "Renewal" not in missing
+        # The AI said nothing about these, but the contract does.
+        assert not {"Liability", "Data protection", "Law and disputes"} & missing.keys()
         # The ones that matter most come first.
         assert [bool(entry["why"]) for entry in result["missing"]] == sorted(
             (bool(entry["why"]) for entry in result["missing"]), reverse=True
         )
+
+    def test_a_quote_joined_from_real_sentences_is_kept(self, model):
+        supplier = "The Supplier may end this agreement at any time by giving 30 days' written notice."
+        customer = "The Customer may end this agreement early only if the Supplier commits a serious breach"
+        model.json[DraftReview] = lambda messages: DraftReview(
+            findings=[
+                finding(f"{supplier} {customer}.", clause="termination"),
+                finding(f"{supplier} ... The Customer must pay a penalty of one million pounds.", clause="ip"),
+            ]
+        )
+        result = review(read_pages("v1.pdf", V1), "customer", Usage(), read_together=False)
+        [kept] = result["findings"]
+        assert " ".join(kept["quote"].split()) == supplier and kept["page"] == 4
+        assert [" ".join(place["quote"].split()) for place in kept["also"]] == [customer]
+        assert result["rejected"] == 1
+        # Something was seen about both, so neither may be called missing.
+        assert not {"Termination", "Intellectual property"} & {entry["label"] for entry in result["missing"]}
 
     def test_the_chosen_side_and_page_labels_reach_the_model(self, model):
         model.json[DraftReview] = lambda messages: DraftReview(findings=[])

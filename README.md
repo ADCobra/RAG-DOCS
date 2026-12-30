@@ -2,7 +2,7 @@
 
 A contract checker. Upload a contract to see which clauses could hurt you, compare two drafts word by word, and ask questions. Every finding links to the exact sentence and page it came from.
 
-There is a sample contract, so you can try it in one click without an account.
+**[Try it live](https://fineprint-contracts.onrender.com).** There is a sample contract, so you can try it in one click without an account. The site runs on free servers that sleep when nobody uses them, so the first visit can take a minute.
 
 ![Fineprint's home page: "The fine print, made plain", above a magnifying glass held over a contract](./docs/home.png)
 

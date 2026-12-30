@@ -137,7 +137,7 @@ function ReviewPanel({
     `/api/v1/chat/${chatId}/report?${new URLSearchParams({ ...view, format })}`;
 
   const hidden = describeHidden(review.hidden ?? {});
-  const linked = review.findings.some((f) => f.also?.length);
+  const linked = review.findings.some((f) => f.clause === "linked");
 
   return (
     <div className="space-y-5">

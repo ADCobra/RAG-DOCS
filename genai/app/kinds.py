@@ -10,7 +10,7 @@ CHECKLIST = {
     "payment": ("Payment", "when payment is due, late fees, refunds, minimum spend"),
     "price_changes": ("Price changes", "whether and how prices, rent or pay can change"),
     "liability": ("Liability", "what each side can owe, and what is excluded"),
-    "liability_cap": ("Liability cap", "the most that my side can be made to pay"),
+    "liability_cap": ("Cap on what you owe", "the most that my side can be made to pay"),
     "indemnity": ("Indemnity", "who covers claims made by third parties"),
     "ip": ("Intellectual property", "who owns the work, the data and anything built from them"),
     "confidentiality": ("Confidentiality", "what must be kept secret and for how long"),
@@ -43,6 +43,25 @@ CHECKLIST = {
     "suspension": ("Closing your account", "when the company can suspend or delete the account"),
 }
 Clause = Literal[*CHECKLIST]
+
+# If a contract uses these words, it says something about the subject, so nobody may call it missing.
+# Early exit and a cap on what you owe are left out: the words may be about the other side only.
+SIGNS: dict[str, str] = {
+    "renewal": r"\brenew",
+    "termination": r"\bterminat|\bend this (?:agreement|contract)",
+    "liability": r"\bliab(?:le|ility)",
+    "indemnity": r"\bindemni",
+    "ip": r"\bintellectual property|\bcopyright",
+    "confidentiality": r"\bconfidential",
+    "data_protection": r"\bpersonal (?:data|information)|\bdata protection|\b(?:security|data) breach",
+    "restrictions": r"\bexclusiv(?!e jurisdiction)|\bnon-?(?:compete|solicit)|\bnot (?:compete|solicit)",
+    "assignment": r"\bassign(?:s|ed|ment)?\b|\btransfer this (?:agreement|contract)",
+    "disputes": r"\bgoverned by|\bgoverning law|\bjurisdiction|\barbitrat",
+    "deposit": r"\bdeposit",
+    "repairs": r"\brepair",
+    "leave": r"\b(?:annual|sick|paid|maternity|parental) leave|\bholiday",
+    "probation": r"\bprobation",
+}
 
 Risk = Literal["high", "medium", "low"]
 Side = Literal["customer", "supplier"]  # the side that pays, and the side that is paid

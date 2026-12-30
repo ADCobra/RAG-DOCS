@@ -547,7 +547,7 @@ const schemas = {
     why: text(),
     suggestion: text(),
     wording: text("A fairer clause"),
-    "also?": list({ type: "object", description: "The other clauses, when several are risky together" }),
+    "also?": list({ type: "object", description: "The other quotes, when several clauses matter" }),
   }),
   Analysis: object({
     _id: text(),

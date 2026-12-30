@@ -68,14 +68,23 @@ def _overlap(quote: str, evidence: str) -> bool:
     return a in b or b in a
 
 
+def _linked(finding: dict) -> bool:
+    """About several clauses together. A finding on one point can have two quotes as well."""
+    return bool(finding.get("also")) and finding.get("clause", "linked") == "linked"
+
+
+def quotes_of(finding: dict) -> list[str]:
+    return [place["quote"] for place in (finding, *finding.get("also", []))]
+
+
 def review_score(findings: list[dict], label: dict) -> bool:
     """Risky clauses should be rated medium or high, fair ones anything but high.
 
     Only the quoted text has to match. The checklist heading may differ, since
     some clauses fit two of them. Findings about several clauses have their own score below.
     """
-    alone = [f for f in findings if not f.get("also")]
-    risks = [f["risk"] for f in alone if _overlap(f["quote"], label["evidence"])]
+    alone = [f for f in findings if not _linked(f)]
+    risks = [f["risk"] for f in alone if any(_overlap(quote, label["evidence"]) for quote in quotes_of(f))]
     if label["risky"]:
         return any(risk in ("medium", "high") for risk in risks)
     return "high" not in risks
@@ -85,10 +94,9 @@ def linked_score(findings: list[dict], label: dict) -> bool:
     """Two clauses that are only risky together must be reported together. A fair pair must not be."""
 
     def quotes_both(finding: dict) -> bool:
-        quotes = [place["quote"] for place in (finding, *finding["also"])]
-        return all(any(_overlap(quote, evidence) for quote in quotes) for evidence in label["evidence"])
+        return all(any(_overlap(quote, evidence) for quote in quotes_of(finding)) for evidence in label["evidence"])
 
-    return any(quotes_both(f) for f in findings if f.get("also")) == label["risky"]
+    return any(quotes_both(f) for f in findings if _linked(f)) == label["risky"]
 
 
 LEVELS = {"none": 0, "low": 0, "medium": 1, "high": 2}
@@ -100,5 +108,6 @@ def case_score(findings: list[dict], case: dict) -> bool:
     The contract holds nothing but the clauses of the case, so every finding is about them.
     """
     together = len(case["clauses"]) > 1
-    risks = [LEVELS[f["risk"]] for f in findings if bool(f.get("also")) == together]
+    # A vote on a finding with two quotes also makes a case with two clauses.
+    risks = [LEVELS[f["risk"]] for f in findings if (f.get("also") if together else not _linked(f))]
     return max(risks, default=0) == LEVELS[case["expected"]]
